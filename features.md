@@ -1,14 +1,14 @@
 # Features and effort
 
-State 29.11.2026 12:58. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 29.11.2026 21:26. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 29.11.2026: 161 requests, the lead 31.2 h active, agents 11.2 h, 29.1 M new tokens (input, cache writes, output) and 1765.1 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 29.11.2026: 162 requests, the lead 32.3 h active, agents 11.8 h, 30.3 M new tokens (input, cache writes, output) and 1787.1 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 68 | 43.5 h, 25.0 M | 10.9 h | – | – | 8.0 M |
 | In progress and planned | 57 | 149.5 h, 92.2 M | 6.8 h | – | – | 5.1 M |
-| **All requests measured** | **125** | **193.0 h, 117.2 M** | **42.4 h** (lead 31.2 h, agents 11.2 h) | **167** | **13** | **29.1 M** |
+| **All requests measured** | **125** | **193.0 h, 117.2 M** | **44.0 h** (lead 32.3 h, agents 11.8 h) | **173** | **14** | **30.3 M** |
 
 ## Pointcloud2Revit
 
@@ -70,9 +70,9 @@ Measured 17.10.2026 to 29.11.2026: 161 requests, the lead 31.2 h active, agents 
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (18)** | | | **50.0 h, 31.0 M** | **34 min** | **0** | **–** | **910 k** |
 
-**Pointcloud2Revit: still to do estimated 52.5 h, 32.5 M; measured so far 3.6 h and 3.5 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 52.5 h, 32.5 M; measured so far 7.9 h and 6.7 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 4, 9 min, 8 k tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 6, 4.4 h, 3.2 M tokens.
 
 ## IFC2Revit
 
@@ -221,9 +221,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (15)** | | | **39.0 h, 24.0 M** | **1.4 h** | **39** | **8** | **1.0 M** |
 
-**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 34.5 h and 21.9 M tokens (features and other requests).**
+**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 31.9 h and 19.9 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 125, 24.4 h, 15.5 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 124, 21.8 h, 13.5 M tokens.
 
 ## Tasks with agents
 
@@ -266,3 +266,29 @@ Other requests on Shared (status, documentation, runs, fixes not tied to one fea
 |  |  |  |  | review:facts | checking | 4 min | 139 k | 1.8 M |
 |  |  |  |  | review:columns | checking | 3 min | 118 k | 1.3 M |
 | | | | | **9 agents, 4 loops** | | **2.6 h** | **2.2 M** | **90.4 M** |
+| 28.11.2026 | Build of a sample storey with the agent team, fix round and closing | pointcloud | 1.3 h, 483 k | point-cloud-man | input / lead | 14 min | 198 k | 4.4 M |
+|  |  |  |  | structure-man | building | 1 min | 39 k | 277 k |
+|  |  |  |  | loadbearing-man | building | 4 min | 58 k | 681 k |
+|  |  |  |  | fit-man | building | 6 min | 79 k | 1.5 M |
+|  |  |  |  | checker | checking | 5 min | 113 k | 1.3 M |
+|  |  |  |  | project-manager | input / lead | 4 min | 109 k | 1.5 M |
+|  |  |  |  | point-cloud-man | input / lead | 7 min | 94 k | 972 k |
+|  |  |  |  | structure-man | building | 12 min | 93 k | 2.0 M |
+|  |  |  |  | family-man | building | 22 min | 139 k | 1.8 M |
+|  |  |  |  | loadbearing-man | building | 5 min | 90 k | 1.2 M |
+|  |  |  |  | project-manager | input / lead | 3 min | 95 k | 912 k |
+|  |  |  |  | fit-man | building | 7 min | 85 k | 1.3 M |
+|  |  |  |  | checker | checking | 5 min | 111 k | 1.7 M |
+|  |  |  |  | project-manager | input / lead | 2 min | 68 k | 439 k |
+|  |  |  |  | fit-man | building | 2 min | 57 k | 362 k |
+|  |  |  |  | point-cloud-man | input / lead | 9 min | 161 k | 2.2 M |
+|  |  |  |  | family-man | building | 5 min | 57 k | 644 k |
+|  |  |  |  | loadbearing-man | building | 6 min | 76 k | 1.1 M |
+|  |  |  |  | checker | checking | 4 min | 98 k | 1.1 M |
+|  |  |  |  | project-manager | input / lead | 4 min | 133 k | 1.9 M |
+|  |  |  |  | point-cloud-man | input / lead | 4 min | 84 k | 995 k |
+|  |  |  |  | structure-man | building | 6 min | 64 k | 700 k |
+|  |  |  |  | family-man | building | 4 min | 65 k | 966 k |
+|  |  |  |  | loadbearing-man | building | 7 min | 101 k | 1.7 M |
+|  |  |  |  | project-manager | input / lead | 2 min | 76 k | 657 k |
+| | | | | **25 agents, 3 loops** | | **2.5 h** | **2.3 M** | **32.2 M** |

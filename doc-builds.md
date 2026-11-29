@@ -10,7 +10,7 @@ and files; their check figures are not on the public site.
 
 | Built | Project | Model file | Setup | Template | Revit / pyRevit | Inputs | Phases | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-28 18:06 | Projekt (privat) | Projekt (privat) | 0.9.0-48e9433+dev | blank_2027.rvt (566e86fe) | 2027 / - | - | fitout, check, structure, types, loadbearing | real project data (details private) |
+| 2026-11-28 18:06 | Projekt (privat) | Projekt (privat) | 0.9.0-48e9433+dev | blank_2027.rvt (566e86fe) | 2027 / - | - | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-11-27 14:27 | Projekt (privat) | Projekt (privat) | 0.8.0-cefbd53+dev | blank_2027.rvt (566e86fe) | 2027 / - | Bauplan (plan.json) | e2e | real project data (details private) |
 | 2026-11-27 14:18 | Projekt (privat) | Projekt (privat) | 0.8.0-8f0e47e+dev | blank_2027.rvt (566e86fe) | 2027 / - | Bauplan (plan.json) | e2e | real project data (details private) |
 | 2026-11-27 13:47 | Projekt (privat) | Projekt (privat) | 0.8.0-72bc60c+dev | blank_2027.rvt (566e86fe) | 2027 / - | Bauplan (plan.json) | e2e | real project data (details private) |
@@ -37,7 +37,7 @@ build whose steps were not all recorded with their start has no span.
 
 | Built | Model file | Analysis | Point cloud | Plans | Revit | Check | Working | Span | Coordination | By agent |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-28 18:06 | Projekt (privat) | - | - | - | 6 min 34 s | 8 s | 6 min 42 s | 17 h 58 min | 17 h 51 min | fit-man 3 min 09 s, loadbearing-man 1 min 34 s, structure-man 1 min 01 s, family-man 51 s, checker 8 s |
+| 2026-11-28 18:06 | Projekt (privat) | - | - | - | 4 min 09 s | 6 s | 4 min 15 s | 2 h 59 min | 2 h 55 min | loadbearing-man 1 min 16 s, fit-man 1 min 01 s, structure-man 1 min 01 s, family-man 51 s, checker 6 s |
 | 2026-11-25 11:50 | Projekt B | 4 s | - | - | 25 min 35 s | - | 25 min 39 s | 26 min 35 s | 56 s | all Revit agents (runner) 25 min 35 s, structure-man 4 s |
 | 2026-11-25 11:45 | Projekt A | 3 s | 3 min 46 s | - | 7 min 13 s | 6 s | 11 min 08 s | 1 h 23 min | 1 h 15 min | point-cloud-man 3 min 46 s, structure-man 2 min 49 s, family-man 1 min 59 s, fit-man 1 min 16 s, loadbearing-man 1 min 12 s, checker 6 s |
 | 2026-11-25 10:46 | Projekt A | - | - | - | 5 min 55 s | 8 s | 6 min 03 s | - | - | - 6 min 03 s |

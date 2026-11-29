@@ -1,6 +1,6 @@
 # Agent scoreboard
 
-State 28.11.2026. What the agents of the modelling team did and found, over all projects (`scan2revit/tools/scoreboard.py summary`; per project `scoreboard.md` in its folder). The team, its phases and gates: `documentation/agent-team.md`; the rules a finding refers to: the modelling guideline (rule ids G-n.m).
+State 29.11.2026. What the agents of the modelling team did and found, over all projects (`scan2revit/tools/scoreboard.py summary`; per project `scoreboard.md` in its folder). The team, its phases and gates: `documentation/agent-team.md`; the rules a finding refers to: the modelling guideline (rule ids G-n.m).
 
 - **Actions**: entries the agent recorded (every phase of `revit_project.py` records one by itself).
 - **Findings**: what the agent filed (defect, warning, info), each with the agent who owns it and the rule; **defects found**: the findings of severity defect.
