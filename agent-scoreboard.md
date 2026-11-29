@@ -1,6 +1,6 @@
 # Agent scoreboard
 
-State 25.10.2026. What the agents of the modelling team did and found, over all projects (`scan2revit/tools/scoreboard.py summary`; per project `scoreboard.md` in its folder). The team, its phases and gates: `documentation/agent-team.md`; the rules a finding refers to: the modelling guideline (rule ids G-n.m).
+State 28.11.2026. What the agents of the modelling team did and found, over all projects (`scan2revit/tools/scoreboard.py summary`; per project `scoreboard.md` in its folder). The team, its phases and gates: `documentation/agent-team.md`; the rules a finding refers to: the modelling guideline (rule ids G-n.m).
 
 - **Actions**: entries the agent recorded (every phase of `revit_project.py` records one by itself).
 - **Findings**: what the agent filed (defect, warning, info), each with the agent who owns it and the rule; **defects found**: the findings of severity defect.
@@ -21,7 +21,10 @@ State 25.10.2026. What the agents of the modelling team did and found, over all 
 | loadbearing-man | 1 | 4 | 7 | 0 | 1 | 1 | 0 | 100 % |
 | fit-man | 1 | 6 | 9 | 0 | 0 | 1 | 0 | 100 % |
 | checker | 1 | 4 | 11 | 3 | 0 | 0 | 0 | 100 % |
+| person | 0 | 0 | 0 | 0 | 0 | 0 | 0 | – |
 | **All agents** | | **28** | **60** | **5** | **2** | **18** | **0** | **100 %** |
+
+real project data (details private)
 
 ## Findings flow (synthetic projects)
 
@@ -120,4 +123,7 @@ Who found what and who acted on it. Every finding goes to the project manager, w
 
 | Project | Agents | Actions | Findings | Defects | Fixed | Open | Last check | Last verdict |
 |---|---|---|---|---|---|---|---|---|
+| real project data (details private) |
 | synthetic-two-storey | 7 | 28 | 60 | 5 | 2 | 18 | 39/39 | ready with open points |
+| real project data (details private) |
+| real project data (details private) |

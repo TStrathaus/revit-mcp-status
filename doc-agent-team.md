@@ -60,6 +60,10 @@ Revit is reached through the pyRevit agent runtime (pyRevit 7, `pyrevit mcp`; se
 | check | checker | the model read back (`run_query`) and checked, a plan per level and a 3D view |
 
 Every stage deletes its own elements of an earlier run first, so an agent can rerun its phase after a fix.
+Because of that the fix round runs the owners in the order of the phases (input men, structure, family, load-bearing,
+fit man), and once one of them acted, the load-bearing and fit-out phases after it run again: a rebuilt wall loses the
+doors and windows it hosted (CRAS Labs, 28.11.2026: 0 doors and windows after a load-bearing rerun). The workflow's
+stage `fix` (args `back_to: [{agent, defect}]`) finishes such a round on an existing project: fixes, check, report.
 
 ### Planned: review man (F26, not built yet)
 
