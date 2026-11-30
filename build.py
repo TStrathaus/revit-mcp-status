@@ -409,7 +409,7 @@ main p, main li {{ max-width:820px; }} main h2 {{ border-top:1px solid var(--lin
 
 
 # every page: one flat navigation bar on top, the full width of a PC screen, a single column on a phone
-NAV = [("index.html", "Start"), ("status.html", "Status"), ("open.html", "Open items"), ("features.html", "Features and effort"),
+NAV = [("index.html", "Start"), ("beispiel.html", "Beispiel Scan zu Modell"), ("status.html", "Status"), ("open.html", "Open items"), ("features.html", "Features and effort"),
        ("agents.html", "Agent scoreboard"), ("agent-team.html", "Agent team"), ("modeling.html", "Modelling guideline"),
        ("decisions.html", "Decisions"), ("drawings-and-scans.html", "Drawings and scans"),
        ("deviation-and-review.html", "Deviation and review"), ("local-llm.html", "Local LLM"),
