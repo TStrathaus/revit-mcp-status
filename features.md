@@ -1,21 +1,22 @@
 # Features and effort
 
-State 30.11.2026 09:22. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 02.12.2026 21:51. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 30.11.2026: 165 requests, the lead 32.7 h active, agents 11.8 h, 30.7 M new tokens (input, cache writes, output) and 1794.4 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 02.12.2026: 171 requests, the lead 33.8 h active, agents 11.8 h, 31.2 M new tokens (input, cache writes, output) and 1819.4 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
-| Built | 68 | 43.5 h, 25.0 M | 10.9 h | – | – | 8.0 M |
+| Built | 69 | 46.0 h, 26.5 M | 11.8 h | – | – | 8.5 M |
 | In progress and planned | 58 | 152.0 h, 93.8 M | 6.8 h | – | – | 5.1 M |
-| **All requests measured** | **126** | **195.5 h, 118.8 M** | **44.4 h** (lead 32.7 h, agents 11.8 h) | **173** | **14** | **30.7 M** |
+| **All requests measured** | **127** | **198.0 h, 120.2 M** | **45.6 h** (lead 33.8 h, agents 11.8 h) | **173** | **14** | **31.2 M** |
 
 ## Pointcloud2Revit
 
-### Built (21)
+### Built (22)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
+| Closed zones and doors (02.12.2026, scan2revit 0.10.0): a row of cells the scan did not enter (shafts, cupboards) between two rooms gets thin walls on its faces and cross walls per cell, not two 0.3 m walls beside the faces (G-5.10); posts under a head rail are a glass partition, a curtain wall (G-5.11); an empty stretch under a lintel is a door up to 1.8 m wide, a door where both faces of the wall show right through goes, an opening set on the analysis page (kind, span, glass) replaces the scan's (G-7.6) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 50 min | – | – | 449 k |
 | F16 External parts of the point cloud (`pointcloud/facade.py`): exterior walls measured, slab outline from the facade ring (closed stepwise), edge on the walls' outer face, courtyards as voids | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 49 min | – | – | 859 k |
 | F3 Room separation lines where the slice route's rooms have no wall | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 49 min | – | – | 973 k |
 | F14 Slab outlines with straight, square edges instead of the 10 cm raster (fewer Revit warnings) | Function | 3 | S (~1 h, ~0.5 M tokens) | 16 min | – | – | 84 k |
@@ -37,7 +38,7 @@ Measured 17.10.2026 to 30.11.2026: 165 requests, the lead 32.7 h active, agents 
 | Stairs, slab openings | Function | 4 | – | – | – | – | – |
 | Storeys merged in the survey frame, vertical check | Function | 4 | – | – | – | – | – |
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
-| **Total built (21)** | | | **8.5 h, 5.0 M** | **2.3 h** | **10** | **5** | **2.2 M** |
+| **Total built (22)** | | | **11.0 h, 6.5 M** | **3.1 h** | **10** | **5** | **2.6 M** |
 
 ### In progress (1)
 
@@ -71,9 +72,9 @@ Measured 17.10.2026 to 30.11.2026: 165 requests, the lead 32.7 h active, agents 
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | **Total planned (19)** | | | **52.5 h, 32.5 M** | **34 min** | **0** | **–** | **910 k** |
 
-**Pointcloud2Revit: still to do estimated 55.0 h, 34.0 M; measured so far 8.0 h and 6.7 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 55.0 h, 34.0 M; measured so far 8.9 h and 7.2 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 6, 4.5 h, 3.2 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 7, 4.6 h, 3.2 M tokens.
 
 ## IFC2Revit
 
@@ -222,9 +223,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (15)** | | | **39.0 h, 24.0 M** | **1.4 h** | **39** | **8** | **1.0 M** |
 
-**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 32.2 h and 20.4 M tokens (features and other requests).**
+**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 32.4 h and 20.4 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 127, 22.1 h, 14.0 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 129, 22.3 h, 14.0 M tokens.
 
 ## Tasks with agents
 

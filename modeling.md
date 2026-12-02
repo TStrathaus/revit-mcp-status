@@ -156,6 +156,16 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-5.9** (user, 28.11.2026) A wall measured from both faces keeps its measured thickness, even a thin one (a facade
   of 58 mm: lining or glazing); no assumed facade is added behind it, and the report names it. G-5.7 still applies
   where a thin piece stands in front of another wall.
+- **G-5.10** (user, 02.12.2026) A closed zone is a row of cells the scan did not enter (shafts, cupboards) between two
+  rooms: two parallel faces 0.4 to 1.2 m apart, both seen from the rooms, no floor seen between them. Each face gets a
+  wall of 0.10 m (assumed) with its body inside the zone and its seen face kept; each cell gets a cross wall where the
+  floor starts between the faces; never two 0.30 m walls beside the faces. Between two cells each face gets what
+  stands there: wall, doors under a lintel (G-7.6), a glass partition (G-5.11), or nothing (an empty stretch wider
+  than a door, a beam over it: a passage). A door into a cell is an empty stretch of its face under a lintel
+  (`slice2d.closed_zones`, `qa.closed_zones`).
+- **G-5.11** (user, 02.12.2026) A glass partition: a stretch wider than a door under a head rail with two or more
+  door-wide empty bays between posts (the glass is not seen) is a curtain wall (the template's curtain wall type, no
+  doors in it), not a wall with doors and not a passage.
 
 ## 6. Floors (slabs) and voids
 
@@ -211,6 +221,12 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-7.4** (user, 28.11.2026) Openings found in a wall's elevation with a measured sill and head (clerestories,
   narrow openings high in the wall from 0.40 m wide) are built as windows of their measured size, not left out as
   ribs or vents; inner ones take the fixed-glazing family where the template has it (`family_hint`).
+- **G-7.6** (user, 02.12.2026) A door only where the wall's place is empty. An empty stretch under a lintel (points
+  2.05 to 2.30 m above the floor over it) is a door up to 1.80 m wide; wider, with a beam over it, it is a passage.
+  A door in a wall whose two faces the scan shows right through the door's place (0.3 to 1.9 m high, 60 % of it or
+  more) is dropped: the gap was furniture before the wall (`slice2d.doors_in_walls`). A closed leaf, glass or a
+  curtain shows one plane and keeps the door. An opening a person sets on the analysis page (kind, span, glass)
+  replaces what the scan found there; a glass door is a door (`leaf: glass` in the plan; G-1.3: no material in Revit).
 
 ## 8. Stairs, slab openings, ramps
 
@@ -385,9 +401,12 @@ without Revit in `tests/`, or belong to the input side).
 | G-2.4 | not checked yet (after F25) |
 | G-4.5 | elements across levels on the lower level, tied to the upper one |
 | G-7.5 | not checked in Revit (slice route: `qa.curtains`, the window `doubtful`; unit test) |
+| G-7.6 | not checked in Revit (`qa.storeys[].doors_in_walls`, `qa.review.openings_set`; unit tests) |
 | G-10.3 | not checked |
 | G-5.8 | not checked in Revit (`qa.local_ceilings`; unit test) |
 | G-5.9 | per level: wall thicknesses (the measured thickness is built) |
+| G-5.10 | not checked in Revit (`qa.closed_zones`; unit test) |
+| G-5.11 | not checked in Revit (curtain walls built; unit test) |
 | G-6.1 | per level: floors; floor thicknesses |
 | G-6.2 | slab openings cut |
 | G-6.3 | not checked (input side: facade) |
