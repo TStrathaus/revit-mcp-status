@@ -179,6 +179,10 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-5.13** (user, 04.12.2026) A line drawn on the analysis page along a wall the scan found (within 5 degrees, the
   axes 0.15 m apart at most, together over 80 % of the shorter) confirms that wall: the measured wall stays, also on
   a rejected line, and the hand-drawn line adds no second wall (`qa.review.walls_drawn_on_scan_walls`).
+- **G-5.14** (user, 04.12.2026) The person's decisions from the analysis page (walls rejected, lines drawn, openings
+  set) change the walls before the rooms are closed and found, never the finished plan: wall ends, closing walls,
+  doors under lintels, separation lines and rooms then follow the decided walls (`slice2d.extract(review=...)`). The
+  plan says how many of its rooms its walls and lines close, as Revit will bound them (`qa.rooms_closed`).
 
 ## 6. Floors (slabs) and voids
 
@@ -424,6 +428,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.11 | not checked in Revit (curtain walls built; unit test) |
 | G-5.12 | not checked in Revit (unit test) |
 | G-5.13 | not checked in Revit (`qa.review.walls_drawn_on_scan_walls`; unit test) |
+| G-5.14 | per level: rooms bounded (G-9.2); in the plan `qa.rooms_closed` |
 | G-7.7 | not checked in Revit (unit test) |
 | G-6.1 | per level: floors; floor thicknesses |
 | G-6.2 | slab openings cut |
