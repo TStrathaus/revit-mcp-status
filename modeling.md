@@ -247,11 +247,11 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-7.7** (user, 04.12.2026) A window's head is at least 1.00 m above the floor. An empty rectangle in a wall's
   elevation that ends below (a hatch, a niche, a gap in shelves) is no window (`slice2d.elevation_windows`).
 - **G-7.8** (user, 04.12.2026) A cross wall that only closes a room (between a wall end and a parallel wall beside
-  it) was never seen. Where the slices below door height show nothing along it over a door's width (0.60 to 1.30 m),
-  it gets a door there: a solid wall must not stand in a doorway (`slice2d.close_rooms`). The door carries the note
-  "door assumed" and is listed in `qa.doors_in_unseen_walls`. Every wall the slices show over less than 30 % of
-  its length is listed in `qa.walls_not_seen` and is looked at before the build (on the analysis page: reject the
-  wall or set an opening).
+  it) was never seen. Where the slices show nothing along it from wall to wall (0.60 m or more between the two
+  walls' axes), a person walks through: no wall, a room separation line closes the room there (a solid wall must
+  not stand in a doorway, and a wall this short cannot hold a door in Revit; `slice2d.close_rooms`, listed in the
+  plan's `passages_at_unseen_walls`). Every wall the slices show over less than 30 % of its length is listed in
+  `qa.walls_not_seen` and is looked at before the build (on the analysis page: reject the wall or set an opening).
 
 ## 8. Stairs, slab openings, ramps
 
@@ -436,7 +436,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.13 | not checked in Revit (`qa.review.walls_drawn_on_scan_walls`; unit test) |
 | G-5.14 | per level: rooms bounded (G-9.2); in the plan `qa.rooms_closed` |
 | G-7.7 | not checked in Revit (unit test) |
-| G-7.8 | not checked in Revit (`qa.doors_in_unseen_walls`, `qa.walls_not_seen`; unit test) |
+| G-7.8 | not checked in Revit (`passages_at_unseen_walls`, `qa.walls_not_seen` in the plan; unit test) |
 | G-6.1 | per level: floors; floor thicknesses |
 | G-6.2 | slab openings cut |
 | G-6.3 | not checked (input side: facade) |
