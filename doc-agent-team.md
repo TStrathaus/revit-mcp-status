@@ -33,7 +33,11 @@ the load-bearing man.
    proposed walls as lines only (green, orange, red by where the low cuts show them), a check whether the cuts and
    sections suffice in number and quality (`quality.md`); the user confirms or rejects lines, draws missing walls and
    comments tiles (`review.json`). At the start of the build stage the point cloud man rebuilds the storey plans with
-   these decisions (`slice2d --review`).
+   these decisions (`slice2d --review`). The decisions change the walls inside the slice route, before the rooms are
+   closed and found (G-5.14); a line drawn along a wall the scan found confirms that wall (G-5.13). The plan states
+   how many of its rooms its walls close (`qa.rooms_closed`): fewer than all is a finding before Revit is opened.
+   After a change of the slice route the old `review.json` still applies by place, but the user reviews the new
+   plan's page again where walls moved.
 3. **Structure** (structure man): `plan.json` of all storeys, levels and plan views in Revit. **Gate 2**:
    levels at the planned heights, against the reference where there is one.
 4. **Families** (family man): every type the plan needs, before anything is placed.

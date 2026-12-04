@@ -6,10 +6,11 @@ gets better, a project is built again and gets a new file next to the old one; t
 described on the Versions page. Real projects are anonymous: an alias and the storey instead of their names
 and files; their check figures are not on the public site.
 
-19 builds, 3 projects, 17 setups.
+20 builds, 3 projects, 18 setups.
 
 | Built | Project | Model file | Setup | Template | Revit / pyRevit | Inputs | Phases | Checks |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-04 15:16 | Projekt (privat) | Projekt (privat) | 0.10.2-c2a2336+dev | blank_2027.rvt (566e86fe) | 2027 / - | - | structure, types, loadbearing, fitout | - |
 | 2026-12-04 12:02 | Projekt (privat) | Projekt (privat) | 0.10.0-6c8a14d+dev | blank_2027.rvt (566e86fe) | 2027 / - | - | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-11-28 18:06 | Projekt (privat) | Projekt (privat) | 0.9.0-48e9433+dev | blank_2027.rvt (566e86fe) | 2027 / - | - | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-11-27 14:27 | Projekt (privat) | Projekt (privat) | 0.8.0-cefbd53+dev | blank_2027.rvt (566e86fe) | 2027 / - | Bauplan (plan.json) | e2e | real project data (details private) |
@@ -38,6 +39,7 @@ build whose steps were not all recorded with their start has no span.
 
 | Built | Model file | Analysis | Point cloud | Plans | Revit | Check | Working | Span | Coordination | By agent |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 15:16 | Projekt (privat) | - | - | - | 4 min 51 s | - | 4 min 51 s | 4 min 53 s | 2 s | structure-man 1 min 31 s, family-man 1 min 10 s, loadbearing-man 1 min 09 s, fit-man 1 min 00 s |
 | 2026-12-04 12:02 | Projekt (privat) | - | - | - | 5 min 58 s | 18 s | 6 min 16 s | 6 min 18 s | 2 s | fit-man 1 min 46 s, family-man 1 min 34 s, structure-man 1 min 24 s, loadbearing-man 1 min 13 s, checker 18 s |
 | 2026-11-28 18:06 | Projekt (privat) | - | - | - | 4 min 09 s | 6 s | 4 min 15 s | 2 h 59 min | 2 h 55 min | loadbearing-man 1 min 16 s, fit-man 1 min 01 s, structure-man 1 min 01 s, family-man 51 s, checker 6 s |
 | 2026-11-25 11:50 | Projekt B | 4 s | - | - | 25 min 35 s | - | 25 min 39 s | 26 min 35 s | 56 s | all Revit agents (runner) 25 min 35 s, structure-man 4 s |
