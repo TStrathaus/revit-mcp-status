@@ -292,6 +292,12 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   run per gap, its ends moved 0.2 m into the walls; wall ends closer than 0.45 m get one short line across.
   (**open**: long boundaries between rooms where no wall was found still get a line; the house fell from 1240 to
   about 300 lines on four storeys.)
+  Rooms left in one face (user, 04.12.2026): when the plan still has two rooms in one face of the walls and lines,
+  or a room open to the outside, two neighbouring rooms get one straight line across their contact (an open
+  doorway, on the building's axis), and a room still not closed gets one short line across each slit up to 0.2 m
+  between two wall bodies beside it (`slice2d.separate_joined_rooms`). Each such line must part a room from another,
+  else it is taken out again; these lines do not count against the 20 per storey (a large storey of 92 rooms
+  needed 17 more). Still never along a room's outline.
 - **G-9.3** Room stamps of a plan sheet (plans.sheet): every stamp gives a room at its position, also where the walls do
   not close around it (then placed, not enclosed, listed in qa). Name = the stamp's name ("Küche"); the unit
   above it goes to Revit's room parameter "Abteilung" (Department): "Wohnung <n>", "G" = "Allgemein"; number =

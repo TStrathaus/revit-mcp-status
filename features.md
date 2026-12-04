@@ -1,14 +1,14 @@
 # Features and effort
 
-State 04.12.2026 21:20. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 04.12.2026 22:03. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 04.12.2026: 178 requests, the lead 36.9 h active, agents 12.2 h, 33.9 M new tokens (input, cache writes, output) and 1859.2 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 04.12.2026: 178 requests, the lead 37.5 h active, agents 12.2 h, 34.0 M new tokens (input, cache writes, output) and 1876.8 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 72 | 52.0 h, 30.0 M | 14.9 h | – | – | 10.5 M |
-| In progress and planned | 59 | 154.5 h, 95.2 M | 7.0 h | – | – | 5.6 M |
-| **All requests measured** | **131** | **206.5 h, 125.2 M** | **49.0 h** (lead 36.9 h, agents 12.2 h) | **178** | **14** | **33.9 M** |
+| In progress and planned | 59 | 154.5 h, 95.2 M | 7.7 h | – | – | 5.8 M |
+| **All requests measured** | **131** | **206.5 h, 125.2 M** | **49.7 h** (lead 37.5 h, agents 12.2 h) | **178** | **14** | **34.0 M** |
 
 ## Pointcloud2Revit
 
@@ -54,8 +54,8 @@ Measured 17.10.2026 to 04.12.2026: 178 requests, the lead 36.9 h active, agents 
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
+| Rooms on the large real storey (04.12.2026, scan2revit 0.10.3, with the exterior scan): 49 of 92 rooms closed by walls and separation lines; 36 rooms share one region with others (corridors split into several rooms, wall gaps between rooms with neither door nor separation line), 7 leak outside; 0.10.4: lines across open doorways and slits between wall ends (user's decision on G-9.2), 73 of 92 closed; open: 19 rooms, mostly around the corridor ring and where walls miss each other by more than 0.2 m (lines along the outline reached 87 of 92, not wanted) | Gap | 4 | M (~2.5 h, ~1.5 M tokens) | 53 min | – | – | 647 k |
 | Apartment scan with floor plan (test 25.10.2026, public sample of a scanner vendor, one storey, 8.9 M points): the outline and the large room fit (58.75 m2 against 60.5 m2 of the vendor's floor plan), but most interior walls are missed although the scan shows them: 2814 wall-face pairs rejected for floor or ceiling points between the faces; the floor spreads 7.8 cm (tilt or scans not aligned), the floor and ceiling bands reach into the walls. In Revit 22 of 25 checks: the rooms are placed but not enclosed | Gap | 5 | M (~2.5 h, ~1.5 M tokens) | 26 min | – | – | 877 k |
-| Rooms on the large real storey (04.12.2026, scan2revit 0.10.3, with the exterior scan): 49 of 92 rooms closed by walls and separation lines; 36 rooms share one region with others (corridors split into several rooms, wall gaps between rooms with neither door nor separation line), 7 leak outside | Gap | 4 | M (~2.5 h, ~1.5 M tokens) | 13 min | – | – | 497 k |
 | Car parks and halls (test 25.10.2026 on a public car park scan, one scan position, 28 M points, 125 x 130 m): the slice route finds wall fragments only (46 pieces, 39 under 1 m), no columns, the room follows the scanner's line of sight; the floor falls 35 cm and comes out as five levels; outer walls 30-40 m from the scanner are thin in points | Gap | 4 | L (~6 h, ~4 M tokens) | 5 min | – | – | 24 k |
 | F12 Sloped elements: sloped roofs and ceilings, knee walls from the scan; slice route: measured opening heights, one wall from its upper and lower face | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 1 min | – | – | 6 k |
 | LAS / LAZ scans: `laspy[lazrs]` installed, a chunked reader with the 2 cm voxel thinning (as for E57), input report and slice route on LAS; first test file the Kladno station (6.5 GB, CC BY, `test-data-sources.md`) | Function | 3 | S (~1 h, ~0.5 M tokens) | 1 min | – | – | 3 k |
@@ -74,9 +74,9 @@ Measured 17.10.2026 to 04.12.2026: 178 requests, the lead 36.9 h active, agents 
 | Storey heights, scan against the sections (same house): clear heights measured 2.57 / 2.40 / 2.45 / 2.20 m, drawn 2.4 / 2.5 / 2.4 / 2.2 m; the cellar and ground floor differ by 10-17 cm | Questionable | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
-| **Total planned (20)** | | | **55.0 h, 34.0 M** | **47 min** | **0** | **–** | **1.4 M** |
+| **Total planned (20)** | | | **55.0 h, 34.0 M** | **1.5 h** | **0** | **–** | **1.6 M** |
 
-**Pointcloud2Revit: still to do estimated 57.5 h, 35.5 M; measured so far 12.6 h and 10.5 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 57.5 h, 35.5 M; measured so far 13.3 h and 10.6 M tokens (features and other requests).**
 
 Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 7, 4.6 h, 3.2 M tokens.
 
