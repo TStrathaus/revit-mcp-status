@@ -163,9 +163,22 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   stands there: wall, doors under a lintel (G-7.6), a glass partition (G-5.11), or nothing (an empty stretch wider
   than a door, a beam over it: a passage). A door into a cell is an empty stretch of its face under a lintel
   (`slice2d.closed_zones`, `qa.closed_zones`).
+  (user, 04.12.2026) A box is a cell seen on four sides (a shaft or built-in standing free between two rooms): both
+  faces and both ends seen (an end across 70 % of the width; a face right along in one slice and by a quarter in
+  every slice, low furniture may hide a part), no floor in it, floor seen beyond both faces (one against a wall is a
+  cupboard: not built). It is closed on four sides: a wall on each face, measured on the box's own points (not on a
+  face line chained over several boxes), and a head wall at each end; never two parallel walls with open ends. A
+  closed stretch with a box over only a part of it is not one cell (`qa.storeys[].zone_boxes`, `zones_refused`).
 - **G-5.11** (user, 02.12.2026) A glass partition: a stretch wider than a door under a head rail with two or more
   door-wide empty bays between posts (the glass is not seen) is a curtain wall (the template's curtain wall type, no
   doors in it), not a wall with doors and not a passage.
+- **G-5.12** (user, 04.12.2026) A wall added where the facade was not seen runs at right angles to the building and
+  in line with its edges: along the building axis, on the axis and with the thickness of the facade wall it
+  continues (else through the outermost point of the outline there), never slanted across the unseen corner. An
+  outline edge more than 20 degrees off the axes is taken as a real slanted facade (`slice2d.close_facade`).
+- **G-5.13** (user, 04.12.2026) A line drawn on the analysis page along a wall the scan found (within 5 degrees, the
+  axes 0.15 m apart at most, together over 80 % of the shorter) confirms that wall: the measured wall stays, also on
+  a rejected line, and the hand-drawn line adds no second wall (`qa.review.walls_drawn_on_scan_walls`).
 
 ## 6. Floors (slabs) and voids
 
@@ -227,6 +240,8 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   more) is dropped: the gap was furniture before the wall (`slice2d.doors_in_walls`). A closed leaf, glass or a
   curtain shows one plane and keeps the door. An opening a person sets on the analysis page (kind, span, glass)
   replaces what the scan found there; a glass door is a door (`leaf: glass` in the plan; G-1.3: no material in Revit).
+- **G-7.7** (user, 04.12.2026) A window's head is at least 1.00 m above the floor. An empty rectangle in a wall's
+  elevation that ends below (a hatch, a niche, a gap in shelves) is no window (`slice2d.elevation_windows`).
 
 ## 8. Stairs, slab openings, ramps
 
@@ -407,6 +422,9 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.9 | per level: wall thicknesses (the measured thickness is built) |
 | G-5.10 | not checked in Revit (`qa.closed_zones`; unit test) |
 | G-5.11 | not checked in Revit (curtain walls built; unit test) |
+| G-5.12 | not checked in Revit (unit test) |
+| G-5.13 | not checked in Revit (`qa.review.walls_drawn_on_scan_walls`; unit test) |
+| G-7.7 | not checked in Revit (unit test) |
 | G-6.1 | per level: floors; floor thicknesses |
 | G-6.2 | slab openings cut |
 | G-6.3 | not checked (input side: facade) |
