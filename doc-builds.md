@@ -6,10 +6,12 @@ gets better, a project is built again and gets a new file next to the old one; t
 described on the Versions page. Real projects are anonymous: an alias and the storey instead of their names
 and files; their check figures are not on the public site.
 
-22 builds, 3 projects, 20 setups.
+24 builds, 3 projects, 22 setups.
 
 | Built | Project | Model file | Setup | Template | Revit / pyRevit | Inputs | Phases | Checks |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-05 19:39 | Projekt B | Projekt B, 3. OG | 0.10.5-7d51c83+dev | blank.rvt (5d8ab436) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
+| 2026-12-05 18:49 | Projekt B | Projekt B, 3. OG | 0.10.4-f526742+dev | blank.rvt (5d8ab436) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-12-04 20:55 | Projekt (privat) | Projekt (privat) | 0.10.3-a2b1dc9+dev | blank.rvt (5d8ab436) | 2027 / - | - | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-12-04 20:22 | Projekt (privat) | Projekt (privat) | 0.10.3-bb03c17+dev | blank.rvt (5d8ab436) | 2027 / - | - | structure, types, loadbearing, fitout | - |
 | 2026-12-04 15:16 | Projekt (privat) | Projekt (privat) | 0.10.2-c2a2336+dev | blank_2027.rvt (566e86fe) | 2027 / - | - | structure, types, loadbearing, fitout | - |
@@ -41,6 +43,8 @@ build whose steps were not all recorded with their start has no span.
 
 | Built | Model file | Analysis | Point cloud | Plans | Revit | Check | Working | Span | Coordination | By agent |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-05 19:39 | Projekt B, 3. OG | - | - | - | 9 min 14 s | 29 s | 9 min 43 s | 9 min 45 s | 2 s | fit-man 3 min 36 s, loadbearing-man 2 min 15 s, family-man 1 min 48 s, structure-man 1 min 36 s, checker 29 s |
+| 2026-12-05 18:49 | Projekt B, 3. OG | - | - | - | 10 min 03 s | 26 s | 10 min 29 s | 18 min 45 s | 8 min 16 s | family-man 3 min 11 s, fit-man 2 min 36 s, loadbearing-man 2 min 09 s, structure-man 2 min 07 s, checker 26 s |
 | 2026-12-04 20:55 | Projekt (privat) | - | - | - | 5 min 21 s | 6 s | 5 min 27 s | 5 min 30 s | 2 s | fit-man 1 min 34 s, structure-man 1 min 20 s, loadbearing-man 1 min 14 s, family-man 1 min 12 s, checker 6 s |
 | 2026-12-04 20:22 | Projekt (privat) | - | - | - | 5 min 27 s | - | 5 min 27 s | 5 min 28 s | 2 s | fit-man 1 min 37 s, structure-man 1 min 20 s, family-man 1 min 15 s, loadbearing-man 1 min 15 s |
 | 2026-12-04 15:16 | Projekt (privat) | - | - | - | 4 min 51 s | - | 4 min 51 s | 4 min 53 s | 2 s | structure-man 1 min 31 s, family-man 1 min 10 s, loadbearing-man 1 min 09 s, fit-man 1 min 00 s |

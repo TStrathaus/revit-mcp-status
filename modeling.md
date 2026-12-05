@@ -195,6 +195,10 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   building: a hole is a shaft only where it lies at the same place on two floors or more, and it is then cut in
   every floor from the lowest one up; a hole on one floor only is a scan shadow. A courtyard or atrium is one
   rectangle through all floors, its sides on the walls around it; otherwise there is a floor.
+  (User, 05.12.2026) No shaft in the middle of a room: a hole that lies more than half in the rooms the scan saw
+  (furniture over the floor at the same place on every storey, such as beds), whose sides are less than 40 % on
+  walls, or that a wall runs through is not cut; the plan lists it with the reason (`qa.shafts_not_cut`) and the
+  check fails on a shaft that breaks this.
 - **G-6.3** With an external scan the floor outline is the building's outline at the facade (`pointcloud.facade`): the
   vertical facade points around the storey form a ring (windows and doors closed, up to 1.6 m; 2.4 and 3.2 m only where the ring stays open); inside the outer ring is
   slab, also where the inside was not scanned; an enclosed space of 30 m2 or more with no scanned floor and its
