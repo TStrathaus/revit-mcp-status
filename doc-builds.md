@@ -6,10 +6,13 @@ gets better, a project is built again and gets a new file next to the old one; t
 described on the Versions page. Real projects are anonymous: an alias and the storey instead of their names
 and files; their check figures are not on the public site.
 
-27 builds, 3 projects, 25 setups.
+30 builds, 3 projects, 28 setups.
 
 | Built | Project | Model file | Setup | Template | Revit / pyRevit | Inputs | Phases | Checks |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-05 23:05 | Projekt B | Projekt B, 3. OG | 0.10.10-e66879e+dev | blank.rvt (dfd0a676) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
+| 2026-12-05 22:47 | Projekt B | Projekt B, 3. OG | 0.10.10-3ce9279+dev | blank.rvt (dfd0a676) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
+| 2026-12-05 22:24 | Projekt B | Projekt B, 3. OG | 0.10.10-45fa9be+dev | blank.rvt (dfd0a676) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-12-05 21:26 | Projekt B | Projekt B, 3. OG | 0.10.9-9a6ac35+dev | blank.rvt (5d8ab436) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-12-05 20:32 | Projekt B | Projekt B, 3. OG | 0.10.8-83dbeda+dev | blank.rvt (5d8ab436) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-12-05 20:10 | Projekt B | Projekt B, 3. OG | 0.10.6-a8ff326+dev | blank.rvt (5d8ab436) | 2027 / - | privat | structure, types, loadbearing, fitout, check | real project data (details private) |
@@ -46,6 +49,9 @@ build whose steps were not all recorded with their start has no span.
 
 | Built | Model file | Analysis | Point cloud | Plans | Revit | Check | Working | Span | Coordination | By agent |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-05 23:05 | Projekt B, 3. OG | - | - | - | 7 min 29 s | 24 s | 7 min 52 s | 7 min 56 s | 3 s | fit-man 2 min 45 s, loadbearing-man 2 min 02 s, family-man 1 min 29 s, structure-man 1 min 12 s, checker 24 s |
+| 2026-12-05 22:47 | Projekt B, 3. OG | - | - | - | 8 min 34 s | 32 s | 9 min 05 s | 9 min 08 s | 2 s | fit-man 3 min 23 s, loadbearing-man 2 min 09 s, family-man 1 min 43 s, structure-man 1 min 19 s, checker 32 s |
+| 2026-12-05 22:24 | Projekt B, 3. OG | - | - | - | 7 min 10 s | 29 s | 7 min 39 s | 7 min 42 s | 3 s | fit-man 2 min 41 s, loadbearing-man 1 min 50 s, family-man 1 min 28 s, structure-man 1 min 11 s, checker 29 s |
 | 2026-12-05 21:26 | Projekt B, 3. OG | - | - | - | 13 min 42 s | 33 s | 14 min 15 s | 14 min 18 s | 3 s | fit-man 5 min 29 s, structure-man 3 min 00 s, loadbearing-man 2 min 50 s, family-man 2 min 22 s, checker 33 s |
 | 2026-12-05 20:32 | Projekt B, 3. OG | - | - | - | 8 min 30 s | 23 s | 8 min 54 s | 8 min 56 s | 3 s | fit-man 3 min 24 s, loadbearing-man 2 min 14 s, family-man 1 min 28 s, structure-man 1 min 24 s, checker 23 s |
 | 2026-12-05 20:10 | Projekt B, 3. OG | - | - | - | 7 min 09 s | 19 s | 7 min 28 s | 7 min 30 s | 2 s | fit-man 2 min 08 s, loadbearing-man 1 min 57 s, family-man 1 min 37 s, structure-man 1 min 28 s, checker 19 s |

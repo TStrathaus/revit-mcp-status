@@ -212,7 +212,7 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   did not see the facade there), a facade wall stands behind it, as thick as the measured facade walls; stair
   landings are not edged by the facade.
 - **G-6.4** (user, 25.11.2026) Floors are straight and square: the outline follows the building axes, ends on the
-  axis of the exterior wall (middle of the wall), steps and notches under 1 m are ironed out (user, 05.12.2026: also
+  outer face of the exterior wall (user, 05.12.2026; before: its axis), steps and notches under 1 m are ironed out (user, 05.12.2026: also
   the small steps the snap onto the walls leaves, under 0.35 m; a staircase of raster cells along a chamfer is one edge); where the facade ring
   is open the storey's walls still give the floor's extent. Openings only where the building has them: shafts
   (building services), stairwells, the courtyard; a shaft is a rectangle on the faces of its walls, holes under
@@ -228,7 +228,14 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   (`slice2d.building_outline`): the building outline is the wall bodies and the indoor floor (floor and ceiling
   seen; a terrace has no ceiling) closed over gaps up to 1.6 m, protrusions under 0.8 m ironed out, straightened
   and squared to the building axes; the slice points beyond it measure the walls seen from inside (G-6.3); rooms
-  and voids mostly outside it are dropped. (**open**: a balcony or terrace slab of its own.)
+  and voids mostly outside it are dropped.
+- **G-6.6** (user, 05.12.2026) Balconies and loggias: where the exterior scan reaches in behind the outline (balustrade,
+  furniture, people in the storey's band) and the first wall parallel to it at or behind its deepest points stands
+  0.8 to 3 m inside, over 1.5 m or more, the strip in front of that facade wall is a balcony: a slab of its own (kind
+  balcony), a railing along its open edge (height 1.0 m assumed), no walls in it (the balustrade's "skin", blocks;
+  walls across it stay) and no rooms; a facade wall whose "outer face" was the balustrade keeps its inner face and the
+  thickness of the facade walls behind the balcony; the storey's floor stops at the facade wall
+  (`facade.balconies`). Not where the scan saw a room in the strip.
 
 ## 7. Doors and windows
 
