@@ -306,6 +306,9 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   between two wall bodies beside it (`slice2d.separate_joined_rooms`). Each such line must part a room from another,
   else it is taken out again; these lines do not count against the 20 per storey (a large storey of 92 rooms
   needed 17 more). Still never along a room's outline.
+  (User, 05.12.2026) No space without a room and no room without its space: a room the walls leave open gets a line
+  across the neck it leaks through; two rooms the lines cannot part become one; every enclosed face of 5 m2 or more
+  (at least 0.6 m wide, on the floor, not a slab opening) gets a room.
 - **G-9.3** Room stamps of a plan sheet (plans.sheet): every stamp gives a room at its position, also where the walls do
   not close around it (then placed, not enclosed, listed in qa). Name = the stamp's name ("Küche"); the unit
   above it goes to Revit's room parameter "Abteilung" (Department): "Wohnung <n>", "G" = "Allgemein"; number =
