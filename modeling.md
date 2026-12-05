@@ -208,8 +208,12 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   cladding depth, measured as the median distance from the outer face of the walls measured from the external
   scan to the facade outline (cladding, cornices, sills are not slab). A ring that does not hold 90 % of the
   scanned floor is open (missing points, shop fronts, terrain): the scanned outline stays.
+  (User, 05.12.2026) Where the outline from the exterior scan has no wall along it for 1 m or more (the inside scan
+  did not see the facade there), a facade wall stands behind it, as thick as the measured facade walls; stair
+  landings are not edged by the facade.
 - **G-6.4** (user, 25.11.2026) Floors are straight and square: the outline follows the building axes, ends on the
-  axis of the exterior wall (middle of the wall), steps and notches under 1 m are ironed out; where the facade ring
+  axis of the exterior wall (middle of the wall), steps and notches under 1 m are ironed out (user, 05.12.2026: also
+  the small steps the snap onto the walls leaves, under 0.35 m; a staircase of raster cells along a chamfer is one edge); where the facade ring
   is open the storey's walls still give the floor's extent. Openings only where the building has them: shafts
   (building services), stairwells, the courtyard; a shaft is a rectangle on the faces of its walls, holes under
   1 m2 or outside the floor are scan shadows and not cut. The sections give the floor's height, thickness and
