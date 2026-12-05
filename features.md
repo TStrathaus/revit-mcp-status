@@ -1,14 +1,14 @@
 # Features and effort
 
-State 05.12.2026 20:10. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 05.12.2026 21:06. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 05.12.2026: 180 requests, the lead 38.9 h active, agents 12.2 h, 34.7 M new tokens (input, cache writes, output) and 1895.7 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 05.12.2026: 180 requests, the lead 39.2 h active, agents 12.2 h, 34.8 M new tokens (input, cache writes, output) and 1909.6 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 73 | 53.0 h, 30.5 M | 15.9 h | – | – | 11.1 M |
-| In progress and planned | 60 | 155.5 h, 95.8 M | 7.8 h | – | – | 5.8 M |
-| **All requests measured** | **133** | **208.5 h, 126.2 M** | **51.0 h** (lead 38.9 h, agents 12.2 h) | **179** | **14** | **34.7 M** |
+| In progress and planned | 60 | 157.0 h, 96.8 M | 7.8 h | – | – | 5.8 M |
+| **All requests measured** | **133** | **210.0 h, 127.2 M** | **51.4 h** (lead 39.2 h, agents 12.2 h) | **179** | **14** | **34.8 M** |
 
 ## Pointcloud2Revit
 
@@ -64,7 +64,7 @@ Measured 17.10.2026 to 05.12.2026: 180 requests, the lead 38.9 h active, agents 
 | Columns in a house (same build): 7 columns found, at least one of them a real column (garage), the others not checked (chimney, shafts, furniture to the ceiling?) | Questionable | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Doors and windows: few found on real floors | Gap | 3 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | F1 Wall detection on densely partitioned real floors: real project data (details private) | Function | 5 | L (~6 h, ~4 M tokens) | – | – | – | – |
-| Floors of the large real storey in Revit (05.12.2026): Revit refuses the storey's floor outline ("curve loops cannot compose a valid boundary"), so the storey has no floor of its own; the slab above has a ragged edge along the facade, not squared on the wall axes (G-6.4) | Gap | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
+| Facade of the large real storey (05.12.2026, scan2revit 0.10.8): facade walls now where the inside scan saw none (0.10.6), the slab edge without small steps, the ring folds no wall; built in Revit 2027: 717 of 718 walls, 104 of 106 doors, Revit bounds 80 of 93 rooms, check 37 of 46; open: the facade has almost no windows (29 windows on the storey, 15 more dropped as inside): windows of the facade walls are to come from the exterior scan (holes in the facade points); the facade is several wall pieces at different depths; stair landings overlap the floor | Gap | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Galleries: missed at 3 m section spacing, not built as their own Revit level yet | Gap | 3 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Memory: large real storeys still take much memory on the full route real project data (details private) | Gap | 2 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Openings in a scan-only build (same build): 11 doors and windows on four storeys of a house; outer walls break at the windows instead of carrying them | Questionable | 4 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
@@ -76,9 +76,9 @@ Measured 17.10.2026 to 05.12.2026: 180 requests, the lead 38.9 h active, agents 
 | Storey heights, scan against the sections (same house): clear heights measured 2.57 / 2.40 / 2.45 / 2.20 m, drawn 2.4 / 2.5 / 2.4 / 2.2 m; the cellar and ground floor differ by 10-17 cm | Questionable | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
-| **Total planned (21)** | | | **56.0 h, 34.5 M** | **1.6 h** | **0** | **–** | **1.6 M** |
+| **Total planned (21)** | | | **57.5 h, 35.5 M** | **1.6 h** | **0** | **–** | **1.6 M** |
 
-**Pointcloud2Revit: still to do estimated 58.5 h, 36.0 M; measured so far 14.4 h and 11.2 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 60.0 h, 37.0 M; measured so far 14.4 h and 11.2 M tokens (features and other requests).**
 
 Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 7, 4.6 h, 3.2 M tokens.
 
@@ -229,9 +229,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (15)** | | | **39.0 h, 24.0 M** | **1.4 h** | **39** | **8** | **1.0 M** |
 
-**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 32.7 h and 20.5 M tokens (features and other requests).**
+**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 33.1 h and 20.6 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 131, 22.6 h, 14.2 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 131, 23.0 h, 14.2 M tokens.
 
 ## Tasks with agents
 
