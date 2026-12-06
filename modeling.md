@@ -235,10 +235,17 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-6.6** (user, 05.12.2026) Balconies and loggias: where the exterior scan reaches in behind the outline (balustrade,
   furniture, people in the storey's band) and the first wall parallel to it at or behind its deepest points stands
   0.8 to 3 m inside, over 1.5 m or more, the strip in front of that facade wall is a balcony: a slab of its own (kind
-  balcony), a railing along its open edge (height 1.0 m assumed), no walls in it (the balustrade's "skin", blocks;
-  walls across it stay) and no rooms; a facade wall whose "outer face" was the balustrade keeps its inner face and the
-  thickness of the facade walls behind the balcony; the storey's floor stops at the facade wall
-  (`facade.balconies`). Not where the scan saw a room in the strip.
+  balcony), no walls in it (the balustrade's "skin", blocks; walls across it stay); a facade wall whose "outer face"
+  was the balustrade keeps its inner face and the thickness of the facade walls behind the balcony; the storey's floor
+  stops at the facade wall (`facade.balconies`). Not where the scan saw a room in the strip.
+  Addition (user, 06.12.2026: "Analysiere die Balkonbrüstung und baue sie nach", railings must not hang in the air):
+  the balcony's floor lies at its measured height (the densest height of the exterior scan on it, kept when 3 cm or
+  more from the storey's floor; `facade.balcony_floors`) and columns on it start there; its balustrade is built as
+  the scan shows it: plan cells seen upright 0.25 to 0.85 m above the balcony's floor along its open edge are a solid
+  parapet, a wall from the balcony's floor to its measured top (assumed 1.0 m where no top is seen), straight along
+  the edge or curved where the balcony is a bay (`facade.parapets`); a railing stays only on a balcony without a
+  parapet. Every balcony is a room named "Balcony", closed by separation lines where its edge is open
+  (`facade.balcony_rooms`).
 
 ## 7. Doors and windows
 
@@ -278,7 +285,7 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   runs, risers and tread are reported. (Before: one straight run per flight in a StairsEditScope; the runs came out
   through the slab above and without landings.)
 - **G-8.2** Ramps and sloped roofs are reported, not built.
-- **G-8.3** (proposed 26.10.2026, awaiting approval) Columns: free-standing columns found in the scan become column
+- **G-8.3** (user, 06.12.2026; proposed 26.10.2026) Columns: free-standing columns found in the scan become column
   instances (structural column families first, else architectural) of their shape, rectangular or round, at their
   place and rotation, from their level to the storey height; a column's faces are not also walls.
   Columns outside the facade (user, 06.12.2026: "es gibt Stützen aussen, teilweise auf Balkonen") come from the
@@ -481,14 +488,14 @@ without Revit in `tests/`, or belong to the input side).
 | G-6.3 | not checked (input side: facade) |
 | G-6.4 | not checked |
 | G-6.5 | not checked yet (**open**: no slab area outside the exterior walls) |
-| G-6.6 | per level: railings (G-8.4 row: plan railings built); balcony floors among the floors (G-6.1) |
+| G-6.6 | per level: railings (G-8.4 row: plan railings built); balcony floors among the floors (G-6.1); parapets among the walls (G-5.1); balconies and their columns in the inventory (G-13.12) |
 | G-7.1 | per level: doors and windows hosted; in curved walls |
 | G-7.2 | per level: doors and windows within 50 mm of their size; window sills |
 | G-7.3 | door swings: facing points to the scanned swing side |
 | G-7.4 | per level: windows hosted; window sills |
 | G-8.1 | stair: risers, base and top level |
 | G-8.2 | not checked |
-| G-8.3 | columns per level by shape; place, size, rotation and height (proposed rule) |
+| G-8.3 | columns per level by shape; place, size, rotation and height |
 | G-8.4 | per level: railings built |
 | G-9.1 | per level: room areas within 3 % |
 | G-9.2 | per level: rooms bounded |
