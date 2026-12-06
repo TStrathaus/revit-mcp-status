@@ -189,6 +189,12 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   set) change the walls before the rooms are closed and found, never the finished plan: wall ends, closing walls,
   doors under lintels, separation lines and rooms then follow the decided walls (`slice2d.extract(review=...)`). The
   plan says how many of its rooms its walls and lines close, as Revit will bound them (`qa.rooms_closed`).
+- **G-5.15** (user, 06.12.2026) A wall the scan shows as one straight face a few degrees off the building axes is
+  one straight wall at its measured angle, never a row of axis-parallel pieces stepped by a few centimetres. Pieces
+  that follow each other (ends within 0.10 m, steps up to 0.20 m, thickness within 0.05 m), together 4 m or more and
+  three or more, whose middles lie on one line 0.3 to 4 degrees off the axis (measured pieces within 0.03 m, assumed or
+  hand-drawn ones within 0.10 m) become one wall on that line with the median measured thickness; walls meeting it and
+  openings in it move onto its axis (`slice2d.straight_runs`, `qa.straight_runs`).
 
 ## 6. Floors (slabs) and voids
 
@@ -484,6 +490,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.12 | not checked in Revit (unit test) |
 | G-5.13 | not checked in Revit (`qa.review.walls_drawn_on_scan_walls`; unit test) |
 | G-5.14 | per level: rooms bounded (G-9.2); in the plan `qa.rooms_closed` |
+| G-5.15 | not checked in Revit (`qa.straight_runs`; unit test) |
 | G-7.7 | not checked in Revit (unit test) |
 | G-7.8 | not checked in Revit (`passages_at_unseen_walls`, `qa.walls_not_seen` in the plan; unit test) |
 | G-6.1 | per level: floors; floor thicknesses |
