@@ -1,18 +1,18 @@
 # Features and effort
 
-State 06.12.2026 10:11. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 06.12.2026 11:27. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 06.12.2026: 183 requests, the lead 42.0 h active, agents 12.6 h, 36.4 M new tokens (input, cache writes, output) and 1981.1 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 06.12.2026: 185 requests, the lead 43.0 h active, agents 13.8 h, 38.2 M new tokens (input, cache writes, output) and 2027.5 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
-| Built | 73 | 53.0 h, 30.5 M | 15.9 h | – | – | 11.1 M |
+| Built | 75 | 58.0 h, 33.5 M | 16.6 h | – | – | 11.4 M |
 | In progress and planned | 60 | 157.0 h, 96.8 M | 7.8 h | – | – | 5.8 M |
-| **All requests measured** | **133** | **210.0 h, 127.2 M** | **54.6 h** (lead 42.0 h, agents 12.6 h) | **182** | **14** | **36.4 M** |
+| **All requests measured** | **135** | **215.0 h, 130.2 M** | **56.8 h** (lead 43.0 h, agents 13.8 h) | **195** | **16** | **38.2 M** |
 
 ## Pointcloud2Revit
 
-### Built (26)
+### Built (27)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -23,6 +23,7 @@ Measured 17.10.2026 to 06.12.2026: 183 requests, the lead 42.0 h active, agents 
 | F3 Room separation lines where the slice route's rooms have no wall | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 49 min | – | – | 973 k |
 | Rooms after the review: the slice route finds rooms and separation lines before the analysis page's decisions change the walls (walls rejected, lines drawn), and never again; the plan then names rooms its walls do not close (its own check `closed_rooms` says 1 of 7, Revit bounds 3 of 7): a facade gap without exterior scan left open, a cross wall ending 0.5 m before the wall it meets, passages between two rooms without a separation line, a room point outside its cell | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 30 min | – | – | 599 k |
 | Findings in the built sample storey (04.12.2026, scan2revit 0.10.1): a shaft standing free, seen on four sides, is closed on four sides on its own faces, not two parallel walls with open ends (G-5.10); a wall closing an unseen facade corner runs along the building axis in line with the facade wall, never slanted (G-5.12); a line drawn by hand along a scan wall confirms the measured wall and adds no double (G-5.13); a small hole with its head under 1.0 m (a gap in shelves) is no window (G-7.7) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 28 min | – | – | 444 k |
+| Columns outside the facade from the exterior scan (user 06.12.2026: columns outside, some on balconies) | Function | 4 | M (~2 h) | 23 min | – | – | 139 k |
 | F14 Slab outlines with straight, square edges instead of the 10 cm raster (fewer Revit warnings) | Function | 3 | S (~1 h, ~0.5 M tokens) | 16 min | – | – | 84 k |
 | A4 Scan coverage per storey: share of every wall and of the outline seen, coverage image | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 12 min | 5 (9 min) / 5 (2 min) / – | 5 | 210 k |
 | Slice-weighted storeys (walls 0.3-0.7 m, windows 1.1-1.3 m) | Function | 4 | – | 10 min | – | – | 32 k |
@@ -42,7 +43,7 @@ Measured 17.10.2026 to 06.12.2026: 183 requests, the lead 42.0 h active, agents 
 | Stairs, slab openings | Function | 4 | – | – | – | – | – |
 | Storeys merged in the survey frame, vertical check | Function | 4 | – | – | – | – | – |
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
-| **Total built (26)** | | | **18.0 h, 10.5 M** | **7.5 h** | **16** | **5** | **6.0 M** |
+| **Total built (27)** | | | **20.5 h, 12.0 M** | **7.9 h** | **16** | **5** | **6.1 M** |
 
 ### In progress (1)
 
@@ -78,9 +79,9 @@ Measured 17.10.2026 to 06.12.2026: 183 requests, the lead 42.0 h active, agents 
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | **Total planned (21)** | | | **57.5 h, 35.5 M** | **1.6 h** | **0** | **–** | **1.6 M** |
 
-**Pointcloud2Revit: still to do estimated 60.0 h, 37.0 M; measured so far 14.4 h and 11.2 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 60.0 h, 37.0 M; measured so far 19.6 h and 14.6 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 7, 4.6 h, 3.2 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 11, 9.5 h, 6.5 M tokens.
 
 ## IFC2Revit
 
@@ -170,7 +171,7 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 
 ## Shared: core, Revit side, agent team
 
-### Built (22)
+### Built (23)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -182,6 +183,7 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | V1 Rule ids in the modelling guideline, each rule with its Revit check; R2 table rule -> check | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 27 min | 13 (13 min) / 7 (2 min) / 5 (1 min) | 7 | 409 k |
 | V2 Comparison with a reference (an IFC of the same building) as a standard checker step, LOA tolerances | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 27 min | 13 (13 min) / 7 (2 min) / 5 (1 min) | 7 | 409 k |
 | Images: a plan per level and a 3D view, JPEG | Function | 4 | – | 25 min | – | – | 144 k |
+| Element inventory (G-13.12, user 06.12.2026): count and place per class into the project folder, built by the builders, every item checked in the model | Function | 4 | M (~1.5 h) | 23 min | – | – | 139 k |
 | Room tags (Raumstempel) with the area in every floor plan of a room's level, room data of the input (name, number, unit, use, finishes), the rooms' interior fill shown in the floor plans (rule G-9.6) | Function | 4 | S (~1 h, ~0.5 M tokens) | 14 min | – | – | 68 k |
 | R1 Rule proposals: agents propose guideline changes in their handover, the project manager collects them, the user approves | Function | 4 | S (~1 h, ~0.5 M tokens) | 12 min | 5 (9 min) / 5 (2 min) / – | 5 | 210 k |
 | V3 Each Revit run compared with the previous one: checks gained, lost, still failing | Function | 3 | S (~1 h, ~0.5 M tokens) | 12 min | 5 (9 min) / 5 (2 min) / – | 5 | 210 k |
@@ -196,7 +198,7 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Revit API check (`tools/api_check.py`) | Function | 4 | – | – | – | – | – |
 | Unattended runs: check that the pyRevit agent host answers Revit's failure dialogs like the old add-in | Task | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Wall types for every thickness | Function | 4 | – | – | – | – | – |
-| **Total built (22)** | | | **20.0 h, 11.5 M** | **5.6 h** | **120** | **38** | **3.4 M** |
+| **Total built (23)** | | | **22.5 h, 13.0 M** | **6.0 h** | **120** | **38** | **3.6 M** |
 
 ### In progress (4)
 
@@ -229,9 +231,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (15)** | | | **39.0 h, 24.0 M** | **1.4 h** | **39** | **8** | **1.0 M** |
 
-**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 36.3 h and 22.2 M tokens (features and other requests).**
+**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 33.2 h and 20.6 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 134, 26.2 h, 15.8 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 131, 22.7 h, 14.1 M tokens.
 
 ## Tasks with agents
 
@@ -307,3 +309,20 @@ Other requests on Shared (status, documentation, runs, fixes not tied to one fea
 |  |  |  |  | Write final report | other | 3 min | 141 k | 359 k |
 |  |  |  |  | NavVis sample data access | other | 0 min | 11 k | 4 k |
 | | | | | **6 agents, 0 loops** | | **24 min** | **681 k** | **2.2 M** |
+| 05.12.2026 | Marked rooms of the large real storey fixed | pointcloud | 2.0 h, 953 k | point-cloud-man | input / lead | 6 min | 125 k | 1.6 M |
+|  |  |  |  | structure-man | building | 9 min | 82 k | 1.3 M |
+|  |  |  |  | family-man | building | 6 min | 92 k | 1.4 M |
+|  |  |  |  | loadbearing-man | building | 7 min | 109 k | 1.3 M |
+|  |  |  |  | project-manager | input / lead | 2 min | 103 k | 669 k |
+|  |  |  |  | fit-man | building | 5 min | 82 k | 1.1 M |
+|  |  |  |  | checker | checking | 6 min | 136 k | 2.2 M |
+|  |  |  |  | point-cloud-man | input / lead | 9 min | 214 k | 4.2 M |
+|  |  |  |  | project-manager | input / lead | 2 min | 69 k | 437 k |
+|  |  |  |  | point-cloud-man | input / lead | 17 min | 268 k | 5.5 M |
+|  |  |  |  | loadbearing-man | building | 3 min | 33 k | 215 k |
+|  |  |  |  | fit-man | building | 3 min | 41 k | 246 k |
+|  |  |  |  | checker | checking | 1 min | 76 k | 520 k |
+|  |  |  |  | project-manager | input / lead | 2 min | 96 k | 697 k |
+|  |  |  |  | point-cloud-man | input / lead | 19 min | 303 k | 8.2 M |
+|  |  |  |  | project-manager | input / lead | 2 min | 100 k | 526 k |
+| | | | | **16 agents, 2 loops** | | **1.7 h** | **1.9 M** | **30.2 M** |

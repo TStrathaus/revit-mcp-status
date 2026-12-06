@@ -94,6 +94,7 @@ Inputs lie by route in `scan2revit/data/pointcloud|ifc|plans/<name>/` (git-ignor
 | `inputs/<agent>.md` | input men: the input report |
 | `storeys/<name>/plan.json` | input men: one build plan per storey |
 | `plan.json` | structure man: the merged plan of all storeys |
+| `inventory.md`, `inventory.json` | `revit_project.py phase structure` from `plan.json` (or `py -m scan2revit.core.inventory plan.json --out <project folder>`): the element inventory (G-13.12), what the analysis found by class with count and place (balconies, columns outside and inside, railings, stairs, slab openings, doors, windows, rooms); the project manager hands it to the builders, the check finds every item in the model (rows `G-13.12 inventory: ...`, a missing item with its place and builder) |
 | `model.rvt`, `revit.json`, `log.json`, `workspace/` | `tools/revit_project.py` (a copy of the template `revit_test\blank.rvt`; the runtime's workspace; every stage logged) |
 | `check.md`, `check.json`, `check/` | checker (through `revit_project.py phase check`; `check.md` says what changed since the previous check) |
 | `scoreboard.json`, `scoreboard.md` | every agent through `tools/scoreboard.py`; every phase of `revit_project.py` adds its own entry |

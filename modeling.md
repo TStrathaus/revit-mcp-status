@@ -281,6 +281,11 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-8.3** (proposed 26.10.2026, awaiting approval) Columns: free-standing columns found in the scan become column
   instances (structural column families first, else architectural) of their shape, rectangular or round, at their
   place and rotation, from their level to the storey height; a column's faces are not also walls.
+  Columns outside the facade (user, 06.12.2026: "es gibt Stützen aussen, teilweise auf Balkonen") come from the
+  exterior scan: plan cells seen upright through the storey's band, clear of the walls and of the floor outline; the
+  scan sees their outer half, so a round column is the circle fitting that arc; a row of equal round columns continues
+  at its step where the facade hides a column in part (`facade.exterior_columns`). A column standing on a balcony is
+  marked with it; one lying half or more inside a facade wall is held by that wall and not built again (listed).
 - **G-8.4** (user, 25.11.2026) Railings (balconies, galleries) are built as Revit railings on their path, with the
   template's railing type and the input's base: straight ones on their axis, bent and curved ones on their centre
   line (`ifc.railings`); a railing whose path cannot be read is listed.
@@ -416,6 +421,10 @@ Each check names the rule it tests by its id; the whole list, and the rules no c
 - **G-13.11** (user, 28.11.2026, from the research of open guidelines) A delivery holds: the raw scan (as received), the storey clouds used, the Revit model, the check
   report, the analysis page with the user's decisions (`review.json`), status.md with the gate decisions (Autodesk
   Tandem guidance, adapted).
+- **G-13.12** (user, 06.12.2026) The element inventory: what the analysis found, by class with count and place
+  (balconies, columns outside and inside, railings, stairs, slab openings, doors, windows, rooms), is written to the
+  project folder (`inventory.md`, `inventory.json`; `scan2revit.core.inventory`) before the build, handed to the
+  builders, and the check finds every item in the model; a missing one is named with its place and its builder.
 
 ## 14. Rule -> check
 
@@ -509,6 +518,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-13.9 | no Revit warnings beyond the known open rooms |
 | G-13.10 | walls do not overlap along a straight run; no floors over each other on one level; no columns inside each other or inside a wall |
 | G-13.11 | not checked (the project manager's report) |
+| G-13.12 | per class of the inventory: every item in the model (columns, doors, windows at their place; balconies as floors at theirs; railings, stairs, slab openings, rooms by count) |
 
 Two checks name no rule: "every planned element was built" and "Revit warnings" (reported, never failed).
 
