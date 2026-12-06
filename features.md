@@ -1,14 +1,14 @@
 # Features and effort
 
-State 06.12.2026 16:09. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 06.12.2026 16:16. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 06.12.2026: 188 requests, the lead 44.7 h active, agents 13.9 h, 39.0 M new tokens (input, cache writes, output) and 2066.3 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 06.12.2026: 189 requests, the lead 44.8 h active, agents 13.9 h, 39.0 M new tokens (input, cache writes, output) and 2069.7 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
-| Built | 76 | 59.0 h, 34.0 M | 17.0 h | – | – | 11.3 M |
-| In progress and planned | 67 | 172.0 h, 105.8 M | 7.9 h | – | – | 6.0 M |
-| **All requests measured** | **143** | **231.0 h, 139.8 M** | **58.6 h** (lead 44.7 h, agents 13.9 h) | **196** | **16** | **39.0 M** |
+| Built | 76 | 59.0 h, 34.0 M | 17.1 h | – | – | 11.3 M |
+| In progress and planned | 68 | 174.5 h, 107.2 M | 7.9 h | – | – | 6.0 M |
+| **All requests measured** | **144** | **233.5 h, 141.2 M** | **58.8 h** (lead 44.8 h, agents 13.9 h) | **196** | **16** | **39.0 M** |
 
 ## Pointcloud2Revit
 
@@ -24,8 +24,8 @@ Measured 17.10.2026 to 06.12.2026: 188 requests, the lead 44.7 h active, agents 
 | Rooms after the review: the slice route finds rooms and separation lines before the analysis page's decisions change the walls (walls rejected, lines drawn), and never again; the plan then names rooms its walls do not close (its own check `closed_rooms` says 1 of 7, Revit bounds 3 of 7): a facade gap without exterior scan left open, a cross wall ending 0.5 m before the wall it meets, passages between two rooms without a separation line, a room point outside its cell | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 28 min | – | – | 517 k |
 | Columns outside the facade from the exterior scan (user 06.12.2026: columns outside, some on balconies) | Function | 4 | M (~2 h) | 28 min | – | – | 150 k |
 | Findings in the built sample storey (04.12.2026, scan2revit 0.10.1): a shaft standing free, seen on four sides, is closed on four sides on its own faces, not two parallel walls with open ends (G-5.10); a wall closing an unseen facade corner runs along the building axis in line with the facade wall, never slanted (G-5.12); a line drawn by hand along a scan wall confirms the measured wall and adds no double (G-5.13); a small hole with its head under 1.0 m (a gap in shelves) is no window (G-7.7) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 26 min | – | – | 362 k |
+| Skewed straight walls (office scan, 06.12.2026): a facade 1.9 degrees off the axes came out as 9 axis-parallel pieces with steps of 2 to 18 cm | Function | 4 | S (~1 h) | 22 min | – | – | 167 k |
 | F14 Slab outlines with straight, square edges instead of the 10 cm raster (fewer Revit warnings) | Function | 3 | S (~1 h, ~0.5 M tokens) | 16 min | – | – | 84 k |
-| Skewed straight walls (office scan, 06.12.2026): a facade 1.9 degrees off the axes came out as 9 axis-parallel pieces with steps of 2 to 18 cm | Function | 4 | S (~1 h) | 16 min | – | – | 164 k |
 | A4 Scan coverage per storey: share of every wall and of the outline seen, coverage image | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 12 min | 5 (9 min) / 5 (2 min) / – | 5 | 210 k |
 | Slice-weighted storeys (walls 0.3-0.7 m, windows 1.1-1.3 m) | Function | 4 | – | 10 min | – | – | 32 k |
 | Columns from scans (`columns.py`), rectangular and round | Function | 3 | – | – | – | – | – |
@@ -44,7 +44,7 @@ Measured 17.10.2026 to 06.12.2026: 188 requests, the lead 44.7 h active, agents 
 | Stairs, slab openings | Function | 4 | – | – | – | – | – |
 | Storeys merged in the survey frame, vertical check | Function | 4 | – | – | – | – | – |
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
-| **Total built (28)** | | | **21.5 h, 12.5 M** | **8.2 h** | **16** | **5** | **6.2 M** |
+| **Total built (28)** | | | **21.5 h, 12.5 M** | **8.3 h** | **16** | **5** | **6.2 M** |
 
 ### In progress (1)
 
@@ -53,7 +53,7 @@ Measured 17.10.2026 to 06.12.2026: 188 requests, the lead 44.7 h active, agents 
 | F13 Stairs and ramps in the voids of the slab regions (steps in thin horizontal slices) (in progress) | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 40 min | 5 (24 min) / 4 (2 min) / – | 4 | 414 k |
 | **Total in progress (1)** | | | **2.5 h, 1.5 M** | **40 min** | **9** | **4** | **414 k** |
 
-### Planned (28)
+### Planned (29)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -75,6 +75,7 @@ Measured 17.10.2026 to 06.12.2026: 188 requests, the lead 44.7 h active, agents 
 | Facade of the large real storey (05.12.2026, scan2revit 0.10.8): facade walls now where the inside scan saw none (0.10.6), the slab edge without small steps, the ring folds no wall; built in Revit 2027: 717 of 718 walls, 104 of 106 doors, Revit bounds 80 of 93 rooms, check 37 of 46; open: the facade has almost no windows (29 windows on the storey, 15 more dropped as inside): windows of the facade walls are to come from the exterior scan (holes in the facade points); the facade is several wall pieces at different depths; stair landings overlap the floor | Gap | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Galleries: missed at 3 m section spacing, not built as their own Revit level yet | Gap | 3 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Memory: large real storeys still take much memory on the full route real project data (details private) | Gap | 2 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
+| Office scan set aside by the user (06.12.2026) after build 0.10.12: the fix round's storey plan never reached Revit (plan and inventory not refreshed before the reruns); tool defects open: merge of turned plans, Revit's own stair railings, door type matching, wall tops not tied to the level above | Task | 3 | M (~3 h) | – | – | – | – |
 | Openings in a scan-only build (same build): 11 doors and windows on four storeys of a house; outer walls break at the windows instead of carrying them | Questionable | 4 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Plan images of a build: the house sits small in a corner; the template's elevation markers widen the view | Questionable | 2 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Room separation lines (same build): 1240 lines on four storeys, along every room edge outside a wall body (rule of 25.10.2026), most of them useless; still only 4 of 15 rooms bounded on one storey, 3 of 9 on another | Questionable | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
@@ -85,9 +86,9 @@ Measured 17.10.2026 to 06.12.2026: 188 requests, the lead 44.7 h active, agents 
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
-| **Total planned (28)** | | | **72.5 h, 44.5 M** | **1.7 h** | **0** | **–** | **1.8 M** |
+| **Total planned (29)** | | | **75.0 h, 46.0 M** | **1.7 h** | **0** | **–** | **1.8 M** |
 
-**Pointcloud2Revit: still to do estimated 75.0 h, 46.0 M; measured so far 21.4 h and 15.5 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 77.5 h, 47.5 M; measured so far 21.5 h and 15.5 M tokens (features and other requests).**
 
 Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 13, 10.9 h, 7.1 M tokens.
 
@@ -241,7 +242,7 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 
 **Shared: still to do estimated 51.0 h, 31.5 M; measured so far 33.3 h and 20.7 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 131, 22.7 h, 14.1 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 132, 22.7 h, 14.1 M tokens.
 
 ## Tasks with agents
 
