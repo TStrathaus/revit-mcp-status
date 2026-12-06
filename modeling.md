@@ -176,6 +176,9 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   in line with its edges: along the building axis, on the axis and with the thickness of the facade wall it
   continues (else through the outermost point of the outline there), never slanted across the unseen corner. An
   outline edge more than 20 degrees off the axes is taken as a real slanted facade (`slice2d.close_facade`).
+  (User, 05.12.2026, gate 1 of the office scan, general rule:) such a wall takes the thickness of the facade walls
+  measured on the same building (inner face plus outside points through the glazing; their median), never that of an
+  interior wall or a blind nearby; with no facade measured, 0.30 m. Assumed and flagged (`slice2d.facade_thickness`).
 - **G-5.13** (user, 04.12.2026) A line drawn on the analysis page along a wall the scan found (within 5 degrees, the
   axes 0.15 m apart at most, together over 80 % of the shorter) confirms that wall: the measured wall stays, also on
   a rejected line, and the hand-drawn line adds no second wall (`qa.review.walls_drawn_on_scan_walls`).
@@ -469,6 +472,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-6.3 | not checked (input side: facade) |
 | G-6.4 | not checked |
 | G-6.5 | not checked yet (**open**: no slab area outside the exterior walls) |
+| G-6.6 | per level: railings (G-8.4 row: plan railings built); balcony floors among the floors (G-6.1) |
 | G-7.1 | per level: doors and windows hosted; in curved walls |
 | G-7.2 | per level: doors and windows within 50 mm of their size; window sills |
 | G-7.3 | door swings: facing points to the scanned swing side |
