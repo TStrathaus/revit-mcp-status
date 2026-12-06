@@ -105,6 +105,9 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   Rooms keep the phase of the view they were placed in; they are bounded by the existing walls all the same.
 - **G-3.3** Not modelled, only reported in the QA: furniture, fittings, MEP, finishes, build-ups, anything the scan
   only shows in part (ghost points, mirrors).
+  Beds found in the scan are listed (`qa.furniture_found`) and built only when the project asks for them (slice2d
+  `--furniture`); a piece of furniture off the storey's floors is never placed (user, 06.12.2026: beds flew around an
+  office model, turned with the scan instead of the plan).
 
 ## 4. Levels and storeys
 
