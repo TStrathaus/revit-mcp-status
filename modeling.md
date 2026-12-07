@@ -383,6 +383,10 @@ A gap with window lines and a swing at one end is a door beside a window (a balc
 - **G-10.3** (user, 28.11.2026, from the research of open guidelines) Survey control points (three to seven, spread over the building; Autodesk Tandem guidance) and the
   national frame (LV95, LN02 or LHN95) are recorded in status.md when the survey gives them; the structure man sets the
   survey point from them and the report names the control point the check used.
+- **G-10.4** (user, 07.12.2026) An IFC reference states its length unit and its frame at intake (status.md): the unit as
+  the file declares it (a foot file is converted, not taken as metres), the site location and whether it shares the
+  scan's frame. A site at the authoring tool's default location counts as not georeferenced; such a reference is
+  compared only after it is registered to the scan by fit, flagged "aligned by fit, no control points".
 
 ## 11. Naming
 
@@ -483,6 +487,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-7.5 | not checked in Revit (slice route: `qa.curtains`, the window `doubtful`; unit test) |
 | G-7.6 | not checked in Revit (`qa.storeys[].doors_in_walls`, `qa.review.openings_set`; unit tests) |
 | G-10.3 | not checked |
+| G-10.4 | not checked (intake: status.md names the reference's unit and frame) |
 | G-5.8 | not checked in Revit (`qa.local_ceilings`; unit test) |
 | G-5.9 | per level: wall thicknesses (the measured thickness is built) |
 | G-5.10 | not checked in Revit (`qa.closed_zones`; unit test) |
