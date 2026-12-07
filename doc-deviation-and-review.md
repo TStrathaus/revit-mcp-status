@@ -49,6 +49,19 @@ the element, and are dense enough. The selection rules, in order:
    real storey (private figures).
 10. Guideline: what a verified element is (section 2), the thresholds, rule proposal to the user.
 
+### 1.3 State (07.12.2026, first version)
+
+Built: items 1 to 6 and 9 (`scan2revit/core/deviation.py`, `tests/test_deviation.py`). Faces come from Revit
+(`REVIT_SURFACES_SCRIPT`, run read-only, saved as `check/surfaces.npz`) or, without Revit, as boxes from the
+read-back in `check.json`. Points: held-out bands (P1), surface points within 0.15 m with normals within 15 degrees
+(P3), 2 cm thinning (P5), at least 200 points and 30 % coverage (P6), only the face groups the scan sees (P7), and wall
+faces above a scanned suspended ceiling left out. Pass: median within the tolerance and 80 % of the points within it.
+Output in `<project>/check/`: `deviation.json`, `deviation.md`, a plan image per storey, one sheet with each failed
+element seen face on (walls) or from above (stairs), and a 3D view. Its failed elements order the fixes of the
+modelling loop (G-13.15, `listcheck.fix_order`). Open: P2 independent scans, P4 clutter, P8 noise baseline, item 7
+(the LOA into the model), item 8 (`phase check` runs it), and the values set without a decision (search band 0.15 m,
+pass share 80 %, suspended ceilings hiding faces), proposed to the user.
+
 ## 2. Review and correction as one loop (F26)
 
 The model is a proposal; a person reviews what the checks and the deviation analysis flag, and corrects it; the

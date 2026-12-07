@@ -161,7 +161,7 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   where a thin piece stands in front of another wall.
 - **G-5.10** (user, 02.12.2026) A closed zone is a row of cells the scan did not enter (shafts, cupboards) between two
   rooms: two parallel faces 0.4 to 1.2 m apart, both seen from the rooms, no floor seen between them. Each face gets a
-  wall of 0.10 m (assumed) with its body inside the zone and its seen face kept; each cell gets a cross wall where the
+  wall of 0.20 m (assumed, G-5.17; user 07.12.2026, was 0.10 m) with its body inside the zone and its seen face kept; each cell gets a cross wall where the
   floor starts between the faces; never two 0.30 m walls beside the faces. Between two cells each face gets what
   stands there: wall, doors under a lintel (G-7.6), a glass partition (G-5.11), or nothing (an empty stretch wider
   than a door, a beam over it: a passage). A door into a cell is an empty stretch of its face under a lintel
@@ -194,7 +194,12 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   that follow each other (ends within 0.10 m, steps up to 0.20 m, thickness within 0.05 m), together 4 m or more and
   three or more, whose middles lie on one line 0.3 to 4 degrees off the axis (measured pieces within 0.03 m, assumed or
   hand-drawn ones within 0.10 m) become one wall on that line with the median measured thickness; walls meeting it and
-  openings in it move onto its axis (`slice2d.straight_runs`, `qa.straight_runs`).
+  openings in it move onto its axis (`slice2d.straight_runs`, `qa.straight_runs`). (User, 07.12.2026:) a slanted
+  wall is never built stepped or staggered.
+- **G-5.17** (user, 07.12.2026) A wall whose thickness the scan cannot measure is 0.30 m when exterior, 0.20 m when
+  interior (assumed, flagged). A thickness once set is kept along the whole wall and through every later step, as
+  long as no other information (measurement, drawing, IFC, the person's review) gives another. Also the walls of
+  closed zones (G-5.10).
 
 ## 6. Floors (slabs) and voids
 
@@ -449,6 +454,11 @@ Each check names the rule it tests by its id; the whole list, and the rules no c
   (balconies, columns outside and inside, railings, stairs, slab openings, doors, windows, rooms), is written to the
   project folder (`inventory.md`, `inventory.json`; `scan2revit.core.inventory`) before the build, handed to the
   builders, and the check finds every item in the model; a missing one is named with its place and its builder.
+- **G-13.15** (user, 07.12.2026) A run of the modelling loop fixes the lowest open stage first: (1) levels and
+  heights, (2) wall place, (3) floors and slab openings, (4) stairs and landings, (5) listed openings and glazing,
+  (6) rooms; within a stage the largest deviation first. A new build only when the code, the build plan or the list
+  changed since the last one, never the same build twice; after three runs with a finding open, only after the person
+  decided (`listcheck.fix_order`, `listcheck.may_rebuild`, `revit_project.py open`).
 
 ## 14. Rule -> check
 
@@ -500,6 +510,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.13 | not checked in Revit (`qa.review.walls_drawn_on_scan_walls`; unit test) |
 | G-5.14 | per level: rooms bounded (G-9.2); in the plan `qa.rooms_closed` |
 | G-5.15 | not checked in Revit (`qa.straight_runs`; unit test) |
+| G-5.17 | per level: wall thicknesses (the assumed defaults 0.30 exterior, 0.20 interior in `thickness_source`; unit test) |
 | G-7.7 | not checked in Revit (unit test) |
 | G-7.8 | not checked in Revit (`passages_at_unseen_walls`, `qa.walls_not_seen` in the plan; unit test) |
 | G-7.9 | not checked in Revit (`qa.closed_doors`, `qa.recessed_doors`, `qa.corridor_end_doors`; unit tests) |
@@ -546,6 +557,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-13.10 | walls do not overlap along a straight run; no floors over each other on one level; no columns inside each other or inside a wall |
 | G-13.11 | not checked (the project manager's report) |
 | G-13.12 | per class of the inventory: every item in the model (columns, doors, windows at their place; balconies as floors at theirs; railings, stairs, slab openings, rooms by count) |
+| G-13.15 | the modelling loop: every listed element built (`listcheck`), the fixes in order, no build twice (`may_rebuild`; unit test) |
 
 Two checks name no rule: "every planned element was built" and "Revit warnings" (reported, never failed).
 

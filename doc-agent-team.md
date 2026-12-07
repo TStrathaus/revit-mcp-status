@@ -5,6 +5,10 @@ led by a project manager and run by the workflow `.claude/workflows/build-model.
 session). Approved by the user on 17.10.2026: agent definitions plus a workflow, a separate checker, stairs with
 the load-bearing man.
 
+The flow as a diagram (lanes per role, from intake to the modelling loop): `system-flow.drawio` (editable in draw.io,
+made with the shared draw.io skill of the app folder, `skills/drawio` next to this repository) and its preview `system-flow.jpeg`, both written
+by `tools/system_flow.py` and `tools/render_drawio.py`: change the flow there, not in the files.
+
 ## The team
 
 | Agent | File | Job | Delivers | In Revit |
@@ -33,6 +37,10 @@ the load-bearing man.
    down, a plan and front views per class, and its score against labelled objects where the project has them. The
    user accepts, rejects or adds items (`features set`); the structure man applies the list to the plan (`features
    apply`) before the inventory, so the builders build what the list holds and the check compares the model with it.
+   With the cloud given (`features list --cloud`), two searches add what the detectors missed (`pointcloud.cloudsearch`,
+   user 07.12.2026): the scan seen through a wall where no opening is listed (a window, or a door when it reaches
+   the floor) and steps where no stair is listed (the stair detector lays the stair out around them); they come in as
+   proposed items of assumed size and are built unless the user rejects them.
    With a point cloud the user also works through the **analysis page** of every storey (`scan2revit/tools/analysis_page.py`,
    user, 28.11.2026): three horizontal cuts (slab, wall and door height, window height) and vertical sections, the
    proposed walls as lines only (green, orange, red by where the low cuts show them), a check whether the cuts and
@@ -50,6 +58,13 @@ the load-bearing man.
 6. **Fit-out** (fit man).
 7. **Check** (checker), **report** (project manager). Defects go back to the agent responsible; one round of
    fixes, then the project manager reports what is still open.
+   With a recognition list the check also runs the **modelling loop** (G-13.14, G-13.15, user 07.12.2026;
+   `scan2revit.core.listcheck`): the model against the list (every listed element built, of its class and kind; a
+   miss gets its cause and owner), the deviation analysis (`scan2revit.core.deviation`, F25) for how the geometry
+   lies against the scan, and the fixes in order: levels and heights, wall place, floors and slab openings, stairs,
+   openings and glazing, rooms. A new build starts only when code, build plan or list changed since the last one
+   (`revit_project.py open` refuses the same build); a miss open for three runs goes to the user
+   (`--user-decided` after the answer).
 
 At every gate and in the report the project manager reads the project's `scoreboard.md` (below): what each agent
 did, the open findings by owner, the check score and what changed since the previous check.
