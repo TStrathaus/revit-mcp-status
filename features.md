@@ -1,14 +1,14 @@
 # Features and effort
 
-State 07.12.2026 09:44. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 07.12.2026 09:52. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 07.12.2026: 203 requests, the lead 49.6 h active, agents 14.5 h, 41.2 M new tokens (input, cache writes, output) and 2155.4 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 07.12.2026: 203 requests, the lead 49.7 h active, agents 14.5 h, 41.2 M new tokens (input, cache writes, output) and 2157.9 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 76 | 59.0 h, 34.0 M | 17.1 h | – | – | 11.4 M |
-| In progress and planned | 70 | 183.0 h, 112.8 M | 10.8 h | – | – | 7.1 M |
-| **All requests measured** | **146** | **242.0 h, 146.8 M** | **64.0 h** (lead 49.6 h, agents 14.5 h) | **202** | **16** | **41.2 M** |
+| In progress and planned | 70 | 183.0 h, 112.8 M | 10.9 h | – | – | 7.0 M |
+| **All requests measured** | **146** | **242.0 h, 146.8 M** | **64.1 h** (lead 49.7 h, agents 14.5 h) | **202** | **16** | **41.2 M** |
 
 ## Pointcloud2Revit
 
@@ -21,9 +21,9 @@ Measured 17.10.2026 to 07.12.2026: 203 requests, the lead 49.6 h active, agents 
 | Shafts only where the building has them (05.12.2026, scan2revit 0.10.5, user: slab openings in the middle of rooms are wrong): a hole on two floors at the same place is cut only when not more than half of it lies in the rooms the scan saw (beds hide the floor on every storey at the same place), at least 40 % of its sides lie on walls and no wall runs through it (G-6.2); the slab above is judged by the storey's walls; the holes left out are in `qa.shafts_not_cut`; the check fails on such a shaft; large real storey: 7 shafts -> 2 per floor | Function | 5 | S (~1 h, ~0.5 M tokens) | 58 min | – | – | 568 k |
 | F16 External parts of the point cloud (`pointcloud/facade.py`): exterior walls measured, slab outline from the facade ring (closed stepwise), edge on the walls' outer face, courtyards as voids | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 49 min | – | – | 859 k |
 | F3 Room separation lines where the slice route's rooms have no wall | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 49 min | – | – | 973 k |
+| Rooms after the review: the slice route finds rooms and separation lines before the analysis page's decisions change the walls (walls rejected, lines drawn), and never again; the plan then names rooms its walls do not close (its own check `closed_rooms` says 1 of 7, Revit bounds 3 of 7): a facade gap without exterior scan left open, a cross wall ending 0.5 m before the wall it meets, passages between two rooms without a separation line, a room point outside its cell | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 28 min | – | – | 517 k |
 | Columns outside the facade from the exterior scan (user 06.12.2026: columns outside, some on balconies) | Function | 4 | M (~2 h) | 28 min | – | – | 150 k |
-| Rooms after the review: the slice route finds rooms and separation lines before the analysis page's decisions change the walls (walls rejected, lines drawn), and never again; the plan then names rooms its walls do not close (its own check `closed_rooms` says 1 of 7, Revit bounds 3 of 7): a facade gap without exterior scan left open, a cross wall ending 0.5 m before the wall it meets, passages between two rooms without a separation line, a room point outside its cell | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 27 min | – | – | 494 k |
-| Findings in the built sample storey (04.12.2026, scan2revit 0.10.1): a shaft standing free, seen on four sides, is closed on four sides on its own faces, not two parallel walls with open ends (G-5.10); a wall closing an unseen facade corner runs along the building axis in line with the facade wall, never slanted (G-5.12); a line drawn by hand along a scan wall confirms the measured wall and adds no double (G-5.13); a small hole with its head under 1.0 m (a gap in shelves) is no window (G-7.7) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 25 min | – | – | 339 k |
+| Findings in the built sample storey (04.12.2026, scan2revit 0.10.1): a shaft standing free, seen on four sides, is closed on four sides on its own faces, not two parallel walls with open ends (G-5.10); a wall closing an unseen facade corner runs along the building axis in line with the facade wall, never slanted (G-5.12); a line drawn by hand along a scan wall confirms the measured wall and adds no double (G-5.13); a small hole with its head under 1.0 m (a gap in shelves) is no window (G-7.7) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 26 min | – | – | 362 k |
 | Skewed straight walls (office scan, 06.12.2026): a facade 1.9 degrees off the axes came out as 9 axis-parallel pieces with steps of 2 to 18 cm | Function | 4 | S (~1 h) | 22 min | – | – | 167 k |
 | F14 Slab outlines with straight, square edges instead of the 10 cm raster (fewer Revit warnings) | Function | 3 | S (~1 h, ~0.5 M tokens) | 16 min | – | – | 84 k |
 | A4 Scan coverage per storey: share of every wall and of the outline seen, coverage image | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 12 min | 5 (9 min) / 5 (2 min) / – | 5 | 210 k |
@@ -44,7 +44,7 @@ Measured 17.10.2026 to 07.12.2026: 203 requests, the lead 49.6 h active, agents 
 | Stairs, slab openings | Function | 4 | – | – | – | – | – |
 | Storeys merged in the survey frame, vertical check | Function | 4 | – | – | – | – | – |
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
-| **Total built (28)** | | | **21.5 h, 12.5 M** | **8.3 h** | **18** | **5** | **6.2 M** |
+| **Total built (28)** | | | **21.5 h, 12.5 M** | **8.3 h** | **18** | **5** | **6.3 M** |
 
 ### In progress (1)
 
@@ -58,12 +58,12 @@ Measured 17.10.2026 to 07.12.2026: 203 requests, the lead 49.6 h active, agents 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
 | Registration of single levelled scans (06.12.2026, Rohbau3D school site, 56 scans, each in its own frame, no poses published) | Function | 4 | L (~4 h, ~6 M tokens) | 2.2 h | – | – | 730 k |
-| Rooms on the large real storey (04.12.2026, scan2revit 0.10.3, with the exterior scan): 49 of 92 rooms closed by walls and separation lines; 36 rooms share one region with others (corridors split into several rooms, wall gaps between rooms with neither door nor separation line), 7 leak outside; 0.10.4: lines across open doorways and slits between wall ends (user's decision on G-9.2), 73 of 92 closed; open: 19 rooms, mostly around the corridor ring and where walls miss each other by more than 0.2 m (lines along the outline reached 87 of 92, not wanted); built in Revit 2027 with 0.10.4 and 0.10.5 (05.12.2026): every stage ran, Revit bounds 79 of 92 rooms, check 37 of 46 (open: the floor of the storey refused by Revit, wall overlaps along straight runs, 2 doors without host) | Gap | 4 | M (~2.5 h, ~1.5 M tokens) | 56 min | – | – | 545 k |
-| Academic building test (07.12.2026, public dataset, one storey, text cloud, suspended ceilings): input stage now runs without manual steps: text clouds (PTS, XYZ) are thinned directly; a suspended ceiling seen from below is no longer a floor; the storey height is the slab soffit seen above part of the floor (4.91 m), not the strongest suspended ceiling (3.05 m); `--layers` on a band cloud is left out with a note instead of crashing; the analysis page refuses a band cloud; the suspended ceilings are reported (`qa.local_ceilings`). With `--layers 8` on the full storey cloud the double-height wing is in the outline (391 m2 against 301 m2 without layers) and 9 columns are found, but only 3 doors (9 without layers): a door gap in a facade wall is closed by an assumed wall piece | Gap | 4 | M (~2.5 h, ~1.5 M tokens) | 46 min | – | – | 413 k |
+| Rooms on the large real storey (04.12.2026, scan2revit 0.10.3, with the exterior scan): 49 of 92 rooms closed by walls and separation lines; 36 rooms share one region with others (corridors split into several rooms, wall gaps between rooms with neither door nor separation line), 7 leak outside; 0.10.4: lines across open doorways and slits between wall ends (user's decision on G-9.2), 73 of 92 closed; open: 19 rooms, mostly around the corridor ring and where walls miss each other by more than 0.2 m (lines along the outline reached 87 of 92, not wanted); built in Revit 2027 with 0.10.4 and 0.10.5 (05.12.2026): every stage ran, Revit bounds 79 of 92 rooms, check 37 of 46 (open: the floor of the storey refused by Revit, wall overlaps along straight runs, 2 doors without host) | Gap | 4 | M (~2.5 h, ~1.5 M tokens) | 57 min | – | – | 568 k |
+| Academic building test (07.12.2026, public dataset, one storey, text cloud, suspended ceilings): input stage now runs without manual steps: text clouds (PTS, XYZ) are thinned directly; a suspended ceiling seen from below is no longer a floor; the storey height is the slab soffit seen above part of the floor (4.91 m), not the strongest suspended ceiling (3.05 m); `--layers` on a band cloud is left out with a note instead of crashing; the analysis page refuses a band cloud; the suspended ceilings are reported (`qa.local_ceilings`). With `--layers 8` on the full storey cloud the double-height wing is in the outline (391 m2 against 301 m2 without layers) and 9 columns are found, but fewer doors (4 against 9 without layers); a closed leaf standing in its frame behind the wall's face is now a door, not a wall piece (`qa.closed_doors`, 1 here) | Gap | 4 | M (~2.5 h, ~1.5 M tokens) | 50 min | – | – | 313 k |
 | Apartment scan with floor plan (test 25.10.2026, public sample of a scanner vendor, one storey, 8.9 M points): the outline and the large room fit (58.75 m2 against 60.5 m2 of the vendor's floor plan), but most interior walls are missed although the scan shows them: 2814 wall-face pairs rejected for floor or ceiling points between the faces; the floor spreads 7.8 cm (tilt or scans not aligned), the floor and ceiling bands reach into the walls. In Revit 22 of 25 checks: the rooms are placed but not enclosed | Gap | 5 | M (~2.5 h, ~1.5 M tokens) | 26 min | – | – | 877 k |
 | Car parks and halls (test 25.10.2026 on a public car park scan, one scan position, 28 M points, 125 x 130 m): the slice route finds wall fragments only (46 pieces, 39 under 1 m), no columns, the room follows the scanner's line of sight; the floor falls 35 cm and comes out as five levels; outer walls 30-40 m from the scanner are thin in points | Gap | 4 | L (~6 h, ~4 M tokens) | 5 min | – | – | 24 k |
-| A thick wall split in two (office scan, 06.12.2026): a 0.45 m wall with three door reveals came out as an assumed 0.15 m wall plus a closing facade wall 0.38 m beside it (the unscanned rooms behind the doors taken as outside); cross walls in the gap made a 1.4 m2 room | Gap | 4 | S (~1 h) | 4 min | – | – | 140 k |
-| Facade windows far too small (large real storey, 06.12.2026): 28 of 29 windows 0.30 to 0.90 m wide, because curtains, radiators and furniture hide most of the opening from the inside scan, so only small gaps are read (one window niche measures 1.45 m from outside, built 0.40 m); many facade walls of rooms have no window at all | Gap | 5 | L (~4 h) | 4 min | – | – | 140 k |
+| A thick wall split in two (office scan, 06.12.2026): a 0.45 m wall with three door reveals came out as an assumed 0.15 m wall plus a closing facade wall 0.38 m beside it (the unscanned rooms behind the doors taken as outside); cross walls in the gap made a 1.4 m2 room | Gap | 4 | S (~1 h) | 4 min | – | – | 163 k |
+| Facade windows far too small (large real storey, 06.12.2026): 28 of 29 windows 0.30 to 0.90 m wide, because curtains, radiators and furniture hide most of the opening from the inside scan, so only small gaps are read (one window niche measures 1.45 m from outside, built 0.40 m); many facade walls of rooms have no window at all | Gap | 5 | L (~4 h) | 4 min | – | – | 163 k |
 | F12 Sloped elements: sloped roofs and ceilings, knee walls from the scan; slice route: measured opening heights, one wall from its upper and lower face | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 1 min | – | – | 6 k |
 | LAS / LAZ scans: `laspy[lazrs]` installed, a chunked reader with the 2 cm voxel thinning (as for E57), input report and slice route on LAS; first test file the Kladno station (6.5 GB, CC BY, `test-data-sources.md`) | Function | 3 | S (~1 h, ~0.5 M tokens) | 1 min | – | – | 3 k |
 | A door leaf standing open parallel behind its door became a thin wall that blocks the room's entrance; one door came out 1.35 m wide in a 2 m niche | Gap | 4 | S (~1 h) | – | – | – | – |
@@ -88,9 +88,9 @@ Measured 17.10.2026 to 07.12.2026: 203 requests, the lead 49.6 h active, agents 
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
-| **Total planned (31)** | | | **83.5 h, 51.5 M** | **4.6 h** | **0** | **–** | **2.9 M** |
+| **Total planned (31)** | | | **83.5 h, 51.5 M** | **4.7 h** | **0** | **–** | **2.8 M** |
 
-**Pointcloud2Revit: still to do estimated 86.0 h, 53.0 M; measured so far 24.6 h and 16.6 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 86.0 h, 53.0 M; measured so far 24.7 h and 16.7 M tokens (features and other requests).**
 
 Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 14, 11.0 h, 7.1 M tokens.
 
@@ -139,7 +139,7 @@ Other requests on IFC2Revit (status, documentation, runs, fixes not tied to one 
 |---|---|---|---|---|---|---|---|
 | Plan sheets with several storeys (`plans/sheet.py`): drawings split, storey labels, ordered bottom first, aligned | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 28 min | – | – | 127 k |
 | Room stamps: name, unit as Revit department, number storey.unit.nn, a room at every stamp | Function | 4 | – | 28 min | – | – | 127 k |
-| Plan sheets: small symbols drawn in wall colour outside the building became wall stubs; a door beside a window in one gap got only the window | Gap | 3 | S (~1 h, ~0.5 M tokens) | 15 min | – | – | 205 k |
+| Plan sheets: small symbols drawn in wall colour outside the building became wall stubs; a door beside a window in one gap got only the window | Gap | 3 | S (~1 h, ~0.5 M tokens) | 15 min | – | – | 229 k |
 | Walls drawn as filled areas, openings where the wall colour is absent, swings from chains of short lines | Function | 4 | – | 9 min | – | – | 92 k |
 | Clutter filter (built-in units, sanitary, text masks, annotation), list in the guideline and `plans/filters.json` | Function | 4 | – | 6 min | – | – | 73 k |
 | CAD sheet with several storeys (`sheet.py`): drawings split, storey labels, scale from the title block | Function | 4 | – | – | – | – | – |
@@ -152,7 +152,7 @@ Other requests on IFC2Revit (status, documentation, runs, fixes not tied to one 
 | Several storeys, aligned | Function | 4 | – | – | – | – | – |
 | Walls drawn as filled areas in vector PDFs: wall rectangles, openings where the rendered wall colour is absent, swings from chains of short lines | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | plan-extract run locally | Function | 1 | – | – | – | – | – |
-| **Total built (15)** | | | **9.5 h, 5.5 M** | **1.4 h** | **0** | **–** | **625 k** |
+| **Total built (15)** | | | **9.5 h, 5.5 M** | **1.4 h** | **0** | **–** | **649 k** |
 
 ### In progress (1)
 
