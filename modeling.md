@@ -286,6 +286,10 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   not stand in a doorway, and a wall this short cannot hold a door in Revit; `slice2d.close_rooms`, listed in the
   plan's `passages_at_unseen_walls`). Every wall the slices show over less than 30 % of its length is listed in
   `qa.walls_not_seen` and is looked at before the build (on the analysis page: reject the wall or set an opening).
+- **G-7.9** (proposed 07.12.2026, awaiting approval) Closed doors. A closed leaf standing 5 to 30 cm behind the
+  wall's face in its frame is a door, not a wall piece (`slice2d.closed_doors`, `slice2d.recessed_doors`). A wall of
+  1.6 to 2.4 m closing a corridor's end, nothing scanned behind it and no furniture before it, is a double door,
+  marked assumed (`slice2d.corridor_end_doors`); narrow windows in it are the leaves' vision panels.
 
 ## 8. Stairs, slab openings, ramps
 
@@ -498,6 +502,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.15 | not checked in Revit (`qa.straight_runs`; unit test) |
 | G-7.7 | not checked in Revit (unit test) |
 | G-7.8 | not checked in Revit (`passages_at_unseen_walls`, `qa.walls_not_seen` in the plan; unit test) |
+| G-7.9 | not checked in Revit (`qa.closed_doors`, `qa.recessed_doors`, `qa.corridor_end_doors`; unit tests) |
 | G-6.1 | per level: floors; floor thicknesses |
 | G-6.2 | slab openings cut |
 | G-6.3 | not checked (input side: facade) |
