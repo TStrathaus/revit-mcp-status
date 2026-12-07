@@ -1,14 +1,14 @@
 # Features and effort
 
-State 06.12.2026 20:24. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 07.12.2026 07:31. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 06.12.2026: 195 requests, the lead 46.9 h active, agents 13.9 h, 39.8 M new tokens (input, cache writes, output) and 2109.7 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 07.12.2026: 202 requests, the lead 48.4 h active, agents 13.9 h, 40.1 M new tokens (input, cache writes, output) and 2120.7 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
-| Built | 76 | 59.0 h, 34.0 M | 17.1 h | – | – | 11.3 M |
-| In progress and planned | 69 | 180.5 h, 111.2 M | 9.9 h | – | – | 6.7 M |
-| **All requests measured** | **145** | **239.5 h, 145.2 M** | **60.9 h** (lead 46.9 h, agents 13.9 h) | **196** | **16** | **39.8 M** |
+| Built | 76 | 59.0 h, 34.0 M | 17.1 h | – | – | 11.4 M |
+| In progress and planned | 69 | 180.5 h, 111.2 M | 10.1 h | – | – | 6.7 M |
+| **All requests measured** | **145** | **239.5 h, 145.2 M** | **62.3 h** (lead 48.4 h, agents 13.9 h) | **197** | **16** | **40.1 M** |
 
 ## Pointcloud2Revit
 
@@ -44,7 +44,7 @@ Measured 17.10.2026 to 06.12.2026: 195 requests, the lead 46.9 h active, agents 
 | Stairs, slab openings | Function | 4 | – | – | – | – | – |
 | Storeys merged in the survey frame, vertical check | Function | 4 | – | – | – | – | – |
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
-| **Total built (28)** | | | **21.5 h, 12.5 M** | **8.3 h** | **16** | **5** | **6.2 M** |
+| **Total built (28)** | | | **21.5 h, 12.5 M** | **8.3 h** | **17** | **5** | **6.2 M** |
 
 ### In progress (1)
 
@@ -57,7 +57,7 @@ Measured 17.10.2026 to 06.12.2026: 195 requests, the lead 46.9 h active, agents 
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
-| Registration of single levelled scans (06.12.2026, Rohbau3D school site, 56 scans, each in its own frame, no poses published) | Function | 4 | L (~4 h, ~6 M tokens) | 2.1 h | – | – | 728 k |
+| Registration of single levelled scans (06.12.2026, Rohbau3D school site, 56 scans, each in its own frame, no poses published) | Function | 4 | L (~4 h, ~6 M tokens) | 2.2 h | – | – | 730 k |
 | Rooms on the large real storey (04.12.2026, scan2revit 0.10.3, with the exterior scan): 49 of 92 rooms closed by walls and separation lines; 36 rooms share one region with others (corridors split into several rooms, wall gaps between rooms with neither door nor separation line), 7 leak outside; 0.10.4: lines across open doorways and slits between wall ends (user's decision on G-9.2), 73 of 92 closed; open: 19 rooms, mostly around the corridor ring and where walls miss each other by more than 0.2 m (lines along the outline reached 87 of 92, not wanted); built in Revit 2027 with 0.10.4 and 0.10.5 (05.12.2026): every stage ran, Revit bounds 79 of 92 rooms, check 37 of 46 (open: the floor of the storey refused by Revit, wall overlaps along straight runs, 2 doors without host) | Gap | 4 | M (~2.5 h, ~1.5 M tokens) | 57 min | – | – | 568 k |
 | Apartment scan with floor plan (test 25.10.2026, public sample of a scanner vendor, one storey, 8.9 M points): the outline and the large room fit (58.75 m2 against 60.5 m2 of the vendor's floor plan), but most interior walls are missed although the scan shows them: 2814 wall-face pairs rejected for floor or ceiling points between the faces; the floor spreads 7.8 cm (tilt or scans not aligned), the floor and ceiling bands reach into the walls. In Revit 22 of 25 checks: the rooms are placed but not enclosed | Gap | 5 | M (~2.5 h, ~1.5 M tokens) | 26 min | – | – | 877 k |
 | Car parks and halls (test 25.10.2026 on a public car park scan, one scan position, 28 M points, 125 x 130 m): the slice route finds wall fragments only (46 pieces, 39 under 1 m), no columns, the room follows the scanner's line of sight; the floor falls 35 cm and comes out as five levels; outer walls 30-40 m from the scanner are thin in points | Gap | 4 | L (~6 h, ~4 M tokens) | 5 min | – | – | 24 k |
@@ -87,9 +87,9 @@ Measured 17.10.2026 to 06.12.2026: 195 requests, the lead 46.9 h active, agents 
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
-| **Total planned (30)** | | | **81.0 h, 50.0 M** | **3.7 h** | **0** | **–** | **2.5 M** |
+| **Total planned (30)** | | | **81.0 h, 50.0 M** | **3.9 h** | **0** | **–** | **2.5 M** |
 
-**Pointcloud2Revit: still to do estimated 83.5 h, 51.5 M; measured so far 23.7 h and 16.2 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 83.5 h, 51.5 M; measured so far 23.8 h and 16.3 M tokens (features and other requests).**
 
 Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 14, 11.0 h, 7.1 M tokens.
 
@@ -241,9 +241,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (15)** | | | **39.0 h, 24.0 M** | **1.4 h** | **39** | **8** | **1.0 M** |
 
-**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 33.3 h and 20.7 M tokens (features and other requests).**
+**Shared: still to do estimated 51.0 h, 31.5 M; measured so far 34.6 h and 21.0 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 131, 22.7 h, 14.1 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 138, 24.0 h, 14.5 M tokens.
 
 ## Tasks with agents
 
@@ -318,7 +318,8 @@ Other requests on Shared (status, documentation, runs, fixes not tied to one fea
 |  |  |  |  | Research 360 documentation viewers | other | 5 min | 124 k | 424 k |
 |  |  |  |  | Write final report | other | 3 min | 141 k | 359 k |
 |  |  |  |  | NavVis sample data access | other | 0 min | 11 k | 4 k |
-| | | | | **6 agents, 0 loops** | | **24 min** | **681 k** | **2.2 M** |
+|  |  |  |  | Read Rohbau3D-Semantics paper | other | 0 min | 28 k | 28 k |
+| | | | | **7 agents, 0 loops** | | **24 min** | **709 k** | **2.2 M** |
 | 05.12.2026 | Marked rooms of the large real storey fixed | pointcloud | 2.0 h, 953 k | point-cloud-man | input / lead | 6 min | 125 k | 1.6 M |
 |  |  |  |  | structure-man | building | 9 min | 82 k | 1.3 M |
 |  |  |  |  | family-man | building | 6 min | 92 k | 1.4 M |
