@@ -28,6 +28,11 @@ the load-bearing man.
    storey names and heights, and the **modelling decisions** (rule G-0.2): from the data found, the level of
    detail per element class, recorded in status.md (e.g. slabs as one element of their full thickness, split into
    structural slab and floor build-up only where sections or documentation give the build-up).
+   With a point cloud the point cloud man also writes the **recognition list** (`scan2revit.pointcloud.features`,
+   user 07.12.2026): doors, windows, glazing and stairs with evidence, how sure, the candidates the rules turned
+   down, a plan and front views per class, and its score against labelled objects where the project has them. The
+   user accepts, rejects or adds items (`features set`); the structure man applies the list to the plan (`features
+   apply`) before the inventory, so the builders build what the list holds and the check compares the model with it.
    With a point cloud the user also works through the **analysis page** of every storey (`scan2revit/tools/analysis_page.py`,
    user, 28.11.2026): three horizontal cuts (slab, wall and door height, window height) and vertical sections, the
    proposed walls as lines only (green, orange, red by where the low cuts show them), a check whether the cuts and
