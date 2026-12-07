@@ -56,7 +56,7 @@ build whose steps were not all recorded with their start has no span.
 
 | Built | Model file | Analysis | Point cloud | Plans | Revit | Check | Working | Span | Coordination | By agent |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-07 14:13 | Projekt (privat) | - | - | - | 4 min 00 s | 10 s | 4 min 11 s | 8 min 06 s | 3 min 56 s | fit-man 1 min 16 s, loadbearing-man 1 min 04 s, structure-man 55 s, family-man 46 s, checker 10 s |
+| 2026-12-07 14:13 | Projekt (privat) | - | - | - | 3 min 47 s | 8 s | 3 min 55 s | 24 min 57 s | 21 min 02 s | fit-man 1 min 07 s, loadbearing-man 1 min 01 s, structure-man 53 s, family-man 46 s, checker 8 s |
 | 2026-12-07 13:38 | Projekt (privat) | - | - | - | 4 min 00 s | 8 s | 4 min 08 s | 4 min 11 s | 2 s | loadbearing-man 1 min 10 s, family-man 1 min 05 s, structure-man 1 min 00 s, fit-man 46 s, checker 8 s |
 | 2026-12-06 14:31 | Projekt B, 3. OG | - | - | - | 8 min 47 s | 28 s | 9 min 15 s | 10 min 12 s | 57 s | fit-man 3 min 22 s, loadbearing-man 2 min 05 s, family-man 1 min 40 s, structure-man 1 min 40 s, checker 28 s |
 | 2026-12-06 11:10 | Projekt B, 3. OG | - | - | - | 11 min 43 s | 27 s | 12 min 10 s | 12 min 13 s | 3 s | fit-man 5 min 14 s, loadbearing-man 2 min 53 s, family-man 2 min 04 s, structure-man 1 min 33 s, checker 27 s |
