@@ -6,8 +6,15 @@ session). Approved by the user on 17.10.2026: agent definitions plus a workflow,
 the load-bearing man.
 
 The flow as a diagram (lanes per role, from intake to the modelling loop): `system-flow.drawio` (editable in draw.io,
-made with the shared draw.io skill of the app folder, `skills/drawio` next to this repository) and its preview `system-flow.jpeg`, both written
-by `tools/system_flow.py` and `tools/render_drawio.py`: change the flow there, not in the files.
+made with the shared draw.io skill, plugin `werkzeuge` (`/werkzeuge:drawio`)) and its preview `system-flow.jpeg`, both written
+by `tools/system_flow.py` and `tools/render_drawio.py`: change the flow there, not in the files. The recognition in
+the point cloud (preparation, storey plan, analysis page, recognition list, check and feedback, with the main rules
+and where the user decides): `recognition-flow.drawio` and `recognition-flow.jpeg`, written by
+`tools/recognition_flow.py`.
+
+![The system flow: from intake to the modelling loop, lanes per role](system-flow.jpeg)
+
+![Recognition in the point cloud: preparation, storey plan, recognition list, check and feedback](recognition-flow.jpeg)
 
 ## The team
 

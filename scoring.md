@@ -1,6 +1,6 @@
 # Scoring: current functionality and future functions
 
-State 25.11.2026 (results up to 26.10.2026). Section 12 of the research log scores the outside options; this table scores what this
+State 09.12.2026 (results up to 09.12.2026, scan2revit 0.10.21). Section 12 of the research log scores the outside options; this table scores what this
 repository does itself. Update it when a score changes, with the evidence. How the models are built:
 the modelling guideline `scan2revit/skills/modeling/SKILL.md` (https://tstrathaus.github.io/revit-mcp-status/modeling.html).
 
@@ -39,7 +39,10 @@ Future functions: value 1 to 5 (5 = most useful), effort S (hours), M (a day or 
 | Convert point clouds | Slabs and levels from vertical sections (`sections`), refined where neighbours differ | 3 | synthetic: floors exact, slab thickness within 2 cm, gallery found, beds and a ramp no level; real project data (details private); floors and slab thickness go into the slice route | a gallery real project data (details private) is missed at 3 m spacing; some slab thicknesses from few pairs; galleries not built as their own Revit level yet |
 | Convert point clouds | Slab regions per floor from horizontal slices: outlines, voids (shafts, stairwells, courtyards), galleries | 4 | synthetic: floor regions, a stairwell void, a hidden floor filled, the gallery; real project data (details private) | outlines from a 10 cm raster (Revit sketch warnings); voids under 5 m2 not cut; stairs in the voids not read |
 | Convert point clouds | External scans (drone, facade) in the survey frame (`facade`): exterior walls seen from inside get their measured thickness, slab outlines from the facade ring, courtyards as voids | 4 | synthetic tests (outer face behind window frames, ring with courtyard and canopy, open ring); real project data (details private) ; real project data (details private); rings closed stepwise (gaps up to 1.6, 2.4, 3.2 m), slab edge on the walls' outer face | not under a roof or below ground; rings still open where no facade is seen |
-| Convert point clouds | Storeys merged in the survey frame, vertical check | 4 | real project data (details private) | – |
+| Convert point clouds | Recognition list per class before modelling (`features.py`): doors, windows, glazing, stairs with evidence, how sure, plan and front images; the user decides, the build plan takes the list | 3 | public scan of an academic building (LivingBIM, CC BY 4.0) against its labelled slices: windows and glazing 12 of 27 labels found (8 of 16 items right), doors 11 of 27 (8 of 12 right), stairs 7 of 9 (2 of 2 right) | half the doors and windows missed (closed doors, glass); the list reads the finished storey plan, no detector of its own per class |
+| Convert point clouds | Cloud searches into the list (`cloudsearch.py`): the scan seen through a wall (window, or door to the floor), steps without a stair (laid out by the stair detector) | 2 | same test: window labels found 9 -> 12, stair labels 5 -> 7, no new false items | the stair laid out from a find hangs on 3 treads (a 0.05 degree turn of the plan loses it), no landing; decisions on finds are lost when the list is made again |
+| Revit and MCP (all routes) | Modelling loop (G-13.14, G-13.15): model against list after every build, fixes in a fixed order, never the same build twice, the user asked after three runs (`core/listcheck.py`) | 3 | unit tests; academic building run 1: 3 misses (2 glazing sizes, a stair without landing), 3 cloud finds | a real run 2 is prepared, not built; levels and heights have no finding source |
+| Revit and MCP (all routes) | Deviation of the model from the scan per element (`core/deviation.py`, F25): Revit faces against the points held out of the fitting slices, LOA20 | 3 | academic building in Revit 2027: walls 36 pass, 8 fail, 39 not verifiable (bias +1.6 mm), columns 3 of 3, floor pass, stair fail (-80 mm); images per element and in 3D | curtain walls not verifiable; suspended ceilings hide wall faces || Convert point clouds | Storeys merged in the survey frame, vertical check | 4 | real project data (details private) | – |
 | Convert floor plans | DXF and vector PDF | 4 | plan examples in Revit, all checks | – |
 | Convert floor plans | Several storeys, aligned | 4 | two-storey PDF in Revit, stair and void right | – |
 | Convert floor plans | CAD sheet with several storeys (`sheet.py`): drawings split, storey labels, scale from the title block | 4 | real project data (details private) | sheets with turned text; no test yet (example sheets from the user) |
@@ -64,7 +67,7 @@ Future functions: value 1 to 5 (5 = most useful), effort S (hours), M (a day or 
 | Revit and MCP (all routes) | Revit API check (`tools/api_check.py`) | 4 | all 136 API names of the Revit module found in Revit 2025.1 | – |
 | Revit and MCP (all routes) | Agent team: 9 agents, workflow with gates, phase tool for one model | 4 | three examples built phase by phase in the stand-in; real project data (details private) | slab outlines and room separation lines questionable (open tasks) |
 | Revit and MCP (all routes) | Agent team bookkeeping: scoreboard, rule ids with checks, rule proposals, run comparison | 3 | first team test (synthetic, 25.10.2026): 10 findings filed, one tool defect fixed at gate 1, one rule approved | the build stage |
-| Revit and MCP (all routes) | Comparison with a reference plan per LOA class (`core/compare.py`) | 3 | real project data (details private) | arcs, stairs, opening heights |
+| Revit and MCP (all routes) | Comparison with a reference plan per LOA class (`core/compare.py`) | 3 | real project data (details private) | arcs, stairs, opening heights; a reference in another frame (the academic building's IFC: feet, no georeference) is not registered to the scan yet, so its comparison finds 0 % |
 | Convert floor plans | Facts from drawings (`facts.py`) and the review page at gate 1 (`facts_review.py`) | 3 | real project data (details private); review page with decisions into facts.json and the scoreboard | build-ups and level marks only on hand-written input; no independent test building yet |
 | Revit and MCP (all routes) | Input reports with verdicts (`core/inputs.py`), scan coverage | 3 | synthetic scan: 12 of 13 ok (coverage needs the plan); floors from the sections (G-4.4) | limits are start values |
 
@@ -93,3 +96,7 @@ Future functions: value 1 to 5 (5 = most useful), effort S (hours), M (a day or 
 Every route reaches Revit natively and passes in a real Revit, since 20.10.2026 through pyRevit (all nine
 examples, 312 of 312 checks since 25.10.2026). real project data (details private) Closing the rooms of the slice route
 in Revit (3) and finding the rest of the walls on densely partitioned floors (1) are the main open items.
+Since 0.10 every scanned element goes through a recognition list that is scored against labelled scans before
+anything is modelled, and the model is checked against that list and against the scan after every build; on a
+public academic building about half the labelled doors and windows are found, and the reference IFC still has to
+be registered to the scan before its comparison means anything.

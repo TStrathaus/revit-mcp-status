@@ -34,10 +34,19 @@ def tables(md):
     return out
 
 
+def _doc_img(src, alt):
+    """An image of a documentation page (a diagram): a bare file name lies in images/ of the site, as
+    publish_status.py copies it there; the image links to itself for full size."""
+    if "/" not in src:
+        src = "images/" + src
+    return f'<a href="{src}"><img class="doc" src="{src}" alt="{alt}" loading="lazy"></a>'
+
+
 def inline(s):
     s = html.escape(s)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", lambda m: _doc_img(m.group(2), m.group(1)), s)
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     return re.sub(r'(?<![="])(https?://[^\s,;<)]+)', r'<a href="\1">\1</a>', s)
 
@@ -393,6 +402,8 @@ def md_page(style, src, out, title, desc, origin):
 <meta name="description" content="{html.escape(desc)}">
 <style>{style}
 main p, main li {{ max-width:820px; }} main h2 {{ border-top:1px solid var(--line); padding-top:24px; }}
+main img.doc {{ display:block; width:100%; max-width:1600px; height:auto; margin:12px 0; background:#fff;
+  border:1px solid var(--line); border-radius:10px; }}
 </style>
 </head>
 <body>

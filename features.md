@@ -1,22 +1,22 @@
 # Features and effort
 
-State 09.12.2026 09:33. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 09.12.2026 10:52. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 09.12.2026: 218 requests, the lead 55.2 h active, agents 16.2 h, 45.3 M new tokens (input, cache writes, output) and 2302.6 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 09.12.2026: 222 requests, the lead 55.9 h active, agents 16.2 h, 45.6 M new tokens (input, cache writes, output) and 2316.3 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
-| Built | 76 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.1 M |
-| In progress and planned | 72 | 188.0 h, 115.8 M | 16.4 h | – | – | 9.4 M |
-| **All requests measured** | **148** | **247.0 h, 149.8 M** | **71.4 h** (lead 55.2 h, agents 16.2 h) | **207** | **16** | **45.3 M** |
+| Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
+| In progress and planned | 72 | 188.0 h, 115.8 M | 17.1 h | – | – | 9.7 M |
+| **All requests measured** | **151** | **247.0 h, 149.8 M** | **72.2 h** (lead 55.9 h, agents 16.2 h) | **208** | **16** | **45.6 M** |
 
 ## Pointcloud2Revit
 
-### Built (28)
+### Built (29)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
-| Closed zones and doors (02.12.2026, scan2revit 0.10.0): a row of cells the scan did not enter (shafts, cupboards) between two rooms gets thin walls on its faces and cross walls per cell, not two 0.3 m walls beside the faces (G-5.10); posts under a head rail are a glass partition, a curtain wall (G-5.11); an empty stretch under a lintel is a door up to 1.8 m wide, a door where both faces of the wall show right through goes, an opening set on the analysis page (kind, span, glass) replaces the scan's (G-7.6) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 3.5 h | – / – / – | – | 3.2 M |
+| Closed zones and doors (02.12.2026, scan2revit 0.10.0): a row of cells the scan did not enter (shafts, cupboards) between two rooms gets thin walls on its faces and cross walls per cell, not two 0.3 m walls beside the faces (G-5.10); posts under a head rail are a glass partition, a curtain wall (G-5.11); an empty stretch under a lintel is a door up to 1.8 m wide, a door where both faces of the wall show right through goes, an opening set on the analysis page (kind, span, glass) replaces the scan's (G-7.6) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 3.5 h | – / – / – | – | 3.3 M |
 | Doors in unseen walls (04.12.2026, scan2revit 0.10.3): a cross wall that only closes a room was never seen and stood solid in a doorway; where the slices show nothing along it from wall to wall it is a passage, closed by a room separation line, not a wall (G-7.8); the plan lists these passages and every wall the slices do not show (`qa.walls_not_seen`), to be looked at before the build | Function | 4 | S (~1 h, ~0.5 M tokens) | 1.6 h | – | – | 857 k |
 | Shafts only where the building has them (05.12.2026, scan2revit 0.10.5, user: slab openings in the middle of rooms are wrong): a hole on two floors at the same place is cut only when not more than half of it lies in the rooms the scan saw (beds hide the floor on every storey at the same place), at least 40 % of its sides lie on walls and no wall runs through it (G-6.2); the slab above is judged by the storey's walls; the holes left out are in `qa.shafts_not_cut`; the check fails on such a shaft; large real storey: 7 shafts -> 2 per floor | Function | 5 | S (~1 h, ~0.5 M tokens) | 58 min | – | – | 568 k |
 | F16 External parts of the point cloud (`pointcloud/facade.py`): exterior walls measured, slab outline from the facade ring (closed stepwise), edge on the walls' outer face, courtyards as voids | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 49 min | – | – | 859 k |
@@ -28,6 +28,7 @@ Measured 17.10.2026 to 09.12.2026: 218 requests, the lead 55.2 h active, agents 
 | F14 Slab outlines with straight, square edges instead of the 10 cm raster (fewer Revit warnings) | Function | 3 | S (~1 h, ~0.5 M tokens) | 16 min | – | – | 84 k |
 | A4 Scan coverage per storey: share of every wall and of the outline seen, coverage image | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 12 min | 5 (9 min) / 5 (2 min) / – | 5 | 210 k |
 | Slice-weighted storeys (walls 0.3-0.7 m, windows 1.1-1.3 m) | Function | 4 | – | 10 min | – | – | 32 k |
+| Cloud searches into the list (`cloudsearch.py`): the scan seen through a wall (window, or door to the floor), steps without a stair (laid out by the stair detector) | Function | 2 | – | – | – | – | – |
 | Columns from scans (`columns.py`), rectangular and round | Function | 3 | – | – | – | – | – |
 | Curved walls | Function | 4 | – | – | – | – | – |
 | Door swing and hinge side | Function | 4 | – | – | – | – | – |
@@ -37,14 +38,14 @@ Measured 17.10.2026 to 09.12.2026: 218 requests, the lead 55.2 h active, agents 
 | Ghost points (glass, mirrors) | Function | 3 | – | – | – | – | – |
 | Large scans: thinning to 2 cm | Function | 4 | – | – | – | – | – |
 | Levels and storeys from the scan | Function | 5 | – | – | – | – | – |
+| Recognition list per class before modelling (`features.py`): doors, windows, glazing, stairs with evidence, how sure, plan and front images; the user decides, the build plan takes the list | Function | 3 | – | – | – | – | – |
 | Rooms, floor outline | Function | 4 | – | – | – | – | – |
 | Slab regions per floor from horizontal slices: outlines, voids (shafts, stairwells, courtyards), galleries | Function | 4 | – | – | – | – | – |
 | Slabs and levels from vertical sections (`sections`), refined where neighbours differ | Function | 3 | – | – | – | – | – |
 | Slice route: walls, doors, windows, rooms, floor from two 20 cm slices (`slice2d`) | Function | 4 | – | – | – | – | – |
 | Stairs, slab openings | Function | 4 | – | – | – | – | – |
-| Storeys merged in the survey frame, vertical check | Function | 4 | – | – | – | – | – |
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
-| **Total built (28)** | | | **21.5 h, 12.5 M** | **10.1 h** | **23** | **5** | **7.9 M** |
+| **Total built (29)** | | | **21.5 h, 12.5 M** | **10.1 h** | **24** | **5** | **8.0 M** |
 
 ### In progress (1)
 
@@ -90,7 +91,7 @@ Measured 17.10.2026 to 09.12.2026: 218 requests, the lead 55.2 h active, agents 
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
 | **Total planned (31)** | | | **83.5 h, 51.5 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 86.0 h, 53.0 M; measured so far 29.4 h and 19.3 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 86.0 h, 53.0 M; measured so far 29.5 h and 19.4 M tokens (features and other requests).**
 
 Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 14, 11.0 h, 7.1 M tokens.
 
@@ -182,7 +183,7 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 
 ## Shared: core, Revit side, agent team
 
-### Built (23)
+### Built (25)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -203,13 +204,15 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Agent team bookkeeping: scoreboard, rule ids with checks, rule proposals, run comparison | Function | 3 | – | 7 min | – | – | 66 k |
 | Agent team: 9 agents, workflow with gates, phase tool for one model | Function | 4 | – | – | – | – | – |
 | Comparison with a reference plan per LOA class (`core/compare.py`) | Function | 3 | – | – | – | – | – |
+| Deviation of the model from the scan per element (`core/deviation.py`, F25): Revit faces against the points held out of the fitting slices, LOA20 | Function | 3 | – | – | – | – | – |
 | Door and window types for every size | Function | 4 | – | – | – | – | – |
 | End-to-end runner (start, calls, checks, report) | Function | 4 | – | – | – | – | – |
 | Input reports with verdicts (`core/inputs.py`), scan coverage | Function | 3 | – | – | – | – | – |
+| Modelling loop (G-13.14, G-13.15): model against list after every build, fixes in a fixed order, never the same build twice, the user asked after three runs (`core/listcheck.py`) | Function | 3 | – | – | – | – | – |
 | Revit API check (`tools/api_check.py`) | Function | 4 | – | – | – | – | – |
 | Unattended runs: check that the pyRevit agent host answers Revit's failure dialogs like the old add-in | Task | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Wall types for every thickness | Function | 4 | – | – | – | – | – |
-| **Total built (23)** | | | **22.5 h, 13.0 M** | **6.1 h** | **120** | **38** | **3.6 M** |
+| **Total built (25)** | | | **22.5 h, 13.0 M** | **6.1 h** | **120** | **38** | **3.6 M** |
 
 ### In progress (4)
 
@@ -225,8 +228,8 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
-| Recognition list before modelling (user 25.11., 06.12. and 07.12.2026): what the scan shows by class (`pointcloud/features.py`: `features.json`, plan and front views per class), its score against labelled objects (`pointcloud/labels.py`, `features score`), the user's decisions (`features set`) and the handover (`features apply`: the plan holds what the list holds) | Function | 5 | M (~3 h) | 1.4 h | – | – | 1.0 M |
-| The modelling loop (G-13.14, G-13.15; user 07.12.2026): after every build the model against the list (`core/listcheck.py`: every listed element built, of its class and kind; place and size off the list are notes, no distance target), the cause and owner per miss, the runs counted per miss, the user asked after three; the fixes in order (levels and heights, wall place, floors, stairs, openings, rooms; the deviation analysis's failed elements included); never the same build twice (a fingerprint of code, build plan and list, checked by `revit_project.py open`) | Function | 5 | M (~3 h) | 56 min | – | – | 337 k |
+| Recognition list before modelling (user 25.11., 06.12. and 07.12.2026): what the scan shows by class (`pointcloud/features.py`: `features.json`, plan and front views per class), its score against labelled objects (`pointcloud/labels.py`, `features score`), the user's decisions (`features set`) and the handover (`features apply`: the plan holds what the list holds) | Function | 5 | M (~3 h) | 1.7 h | – | – | 1.2 M |
+| The modelling loop (G-13.14, G-13.15; user 07.12.2026): after every build the model against the list (`core/listcheck.py`: every listed element built, of its class and kind; place and size off the list are notes, no distance target), the cause and owner per miss, the runs counted per miss, the user asked after three; the fixes in order (levels and heights, wall place, floors, stairs, openings, rooms; the deviation analysis's failed elements included); never the same build twice (a fingerprint of code, build plan and list, checked by `revit_project.py open`) | Function | 5 | M (~3 h) | 1.3 h | – | – | 418 k |
 | Point clouds from Autodesk ReCap (RCP / RCS) (in progress): link into the Revit copy, read the slices with point cloud filters through pyRevit, on into the slice route | Function | 3 | M (~2.5 h, ~1.5 M tokens) | 40 min | 5 (24 min) / 4 (2 min) / – | 4 | 414 k |
 | Agent team: first model built in Revit, phase by phase with its gates | Task | 4 | M (~2.5 h, ~1.5 M tokens) | 15 min | 8 (4 min) / 2 (1 min) / 5 (1 min) | 2 | 199 k |
 | GitHub sources: licence and security check before any skill or code is taken; pinned and listed (`github-sources.md`) | Task | 3 | S (~1 h, ~0.5 M tokens) | 15 min | 8 (4 min) / 2 (1 min) / 5 (1 min) | 2 | 199 k |
@@ -242,11 +245,11 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | F21 Checker: drawn vs measured for every accepted fact, unused facts listed | Function | 4 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Test building with construction drawings that do not come from its scan (design or execution drawings: sections, build-ups, wall types, materials) and a point cloud inside and outside: the plan sets used so far were drawn from the scan's model and cannot verify it (user, 26.10.2026) | Task | 5 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
-| **Total planned (17)** | | | **44.0 h, 27.0 M** | **3.9 h** | **39** | **8** | **2.4 M** |
+| **Total planned (17)** | | | **44.0 h, 27.0 M** | **4.6 h** | **39** | **8** | **2.7 M** |
 
-**Shared: still to do estimated 56.0 h, 34.5 M; measured so far 38.1 h and 23.1 M tokens (features and other requests).**
+**Shared: still to do estimated 56.0 h, 34.5 M; measured so far 38.8 h and 23.3 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 138, 25.0 h, 15.1 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 139, 25.0 h, 15.1 M tokens.
 
 ## Tasks with agents
 
@@ -328,7 +331,8 @@ Other requests on Shared (status, documentation, runs, fixes not tied to one fea
 |  |  |  |  | Build deviation analysis F25 | other | 15 min | 205 k | 4.1 M |
 |  |  |  |  | Scan drawio skill and draw flow | other | 7 min | 144 k | 2.6 M |
 |  |  |  |  | Slanted walls, default thickness, closed rooms | other | 1.1 h | 1.1 M | 29.3 M |
-| | | | | **13 agents, 0 loops** | | **2.2 h** | **2.5 M** | **42.8 M** |
+|  |  |  |  | Map point cloud recognition chain | other | 2 min | 100 k | 1.1 M |
+| | | | | **14 agents, 0 loops** | | **2.2 h** | **2.6 M** | **43.9 M** |
 | 05.12.2026 | Marked rooms of the large real storey fixed | pointcloud | 2.0 h, 953 k | point-cloud-man | input / lead | 6 min | 125 k | 1.6 M |
 |  |  |  |  | structure-man | building | 9 min | 82 k | 1.3 M |
 |  |  |  |  | family-man | building | 6 min | 92 k | 1.4 M |
