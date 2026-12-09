@@ -1,14 +1,14 @@
 # Features and effort
 
-State 09.12.2026 10:52. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 09.12.2026 13:47. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 09.12.2026: 222 requests, the lead 55.9 h active, agents 16.2 h, 45.6 M new tokens (input, cache writes, output) and 2316.3 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 09.12.2026: 222 requests, the lead 56.1 h active, agents 16.2 h, 45.9 M new tokens (input, cache writes, output) and 2318.1 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
-| In progress and planned | 72 | 188.0 h, 115.8 M | 17.1 h | – | – | 9.7 M |
-| **All requests measured** | **151** | **247.0 h, 149.8 M** | **72.2 h** (lead 55.9 h, agents 16.2 h) | **208** | **16** | **45.6 M** |
+| In progress and planned | 73 | 189.0 h, 116.2 M | 17.3 h | – | – | 9.9 M |
+| **All requests measured** | **152** | **248.0 h, 150.2 M** | **72.4 h** (lead 56.1 h, agents 16.2 h) | **208** | **16** | **45.9 M** |
 
 ## Pointcloud2Revit
 
@@ -91,7 +91,7 @@ Measured 17.10.2026 to 09.12.2026: 222 requests, the lead 55.9 h active, agents 
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
 | **Total planned (31)** | | | **83.5 h, 51.5 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 86.0 h, 53.0 M; measured so far 29.5 h and 19.4 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 86.0 h, 53.0 M; measured so far 29.4 h and 19.4 M tokens (features and other requests).**
 
 Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 14, 11.0 h, 7.1 M tokens.
 
@@ -224,17 +224,18 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | F24 Agent team phases updated for drawings first (phase 2a, alignment 2c, review at gate 1, drawn vs measured in the check) | Task | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total in progress (4)** | | | **12.0 h, 7.5 M** | **3.1 h** | **57** | **16** | **1.9 M** |
 
-### Planned (17)
+### Planned (18)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
-| Recognition list before modelling (user 25.11., 06.12. and 07.12.2026): what the scan shows by class (`pointcloud/features.py`: `features.json`, plan and front views per class), its score against labelled objects (`pointcloud/labels.py`, `features score`), the user's decisions (`features set`) and the handover (`features apply`: the plan holds what the list holds) | Function | 5 | M (~3 h) | 1.7 h | – | – | 1.2 M |
-| The modelling loop (G-13.14, G-13.15; user 07.12.2026): after every build the model against the list (`core/listcheck.py`: every listed element built, of its class and kind; place and size off the list are notes, no distance target), the cause and owner per miss, the runs counted per miss, the user asked after three; the fixes in order (levels and heights, wall place, floors, stairs, openings, rooms; the deviation analysis's failed elements included); never the same build twice (a fingerprint of code, build plan and list, checked by `revit_project.py open`) | Function | 5 | M (~3 h) | 1.3 h | – | – | 418 k |
+| Recognition list before modelling (user 25.11., 06.12. and 07.12.2026): what the scan shows by class (`pointcloud/features.py`: `features.json`, plan and front views per class), its score against labelled objects (`pointcloud/labels.py`, `features score`), the user's decisions (`features set`) and the handover (`features apply`: the plan holds what the list holds) | Function | 5 | M (~3 h) | 1.9 h | – | – | 1.4 M |
+| The modelling loop (G-13.14, G-13.15; user 07.12.2026): after every build the model against the list (`core/listcheck.py`: every listed element built, of its class and kind; place and size off the list are notes, no distance target), the cause and owner per miss, the runs counted per miss, the user asked after three; the fixes in order (levels and heights, wall place, floors, stairs, openings, rooms; the deviation analysis's failed elements included); never the same build twice (a fingerprint of code, build plan and list, checked by `revit_project.py open`) | Function | 5 | M (~3 h) | 1.3 h | – | – | 411 k |
 | Point clouds from Autodesk ReCap (RCP / RCS) (in progress): link into the Revit copy, read the slices with point cloud filters through pyRevit, on into the slice route | Function | 3 | M (~2.5 h, ~1.5 M tokens) | 40 min | 5 (24 min) / 4 (2 min) / – | 4 | 414 k |
 | Agent team: first model built in Revit, phase by phase with its gates | Task | 4 | M (~2.5 h, ~1.5 M tokens) | 15 min | 8 (4 min) / 2 (1 min) / 5 (1 min) | 2 | 199 k |
 | GitHub sources: licence and security check before any skill or code is taken; pinned and listed (`github-sources.md`) | Task | 3 | S (~1 h, ~0.5 M tokens) | 15 min | 8 (4 min) / 2 (1 min) / 5 (1 min) | 2 | 199 k |
 | F25 Deviation analysis: the built model against the scan, per element (signed median, 95 %, LOA share, coverage, verdict pass / fail / not verifiable), missed-element candidates, bias per class, coloured images per storey (`deviation-and-review.md` 1) | Function | 5 | L (~6 h, ~4 M tokens) | 12 min | – | – | 60 k |
 | F23 Build-ups (floor, wall, roof) parsed into layers and thicknesses; slab thickness from them; materials and structure (the analysis looks for construction first, user 26.10.2026) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 10 min | – | – | 208 k |
+| Clean-up for showing the project to experts (user 09.12.2026): internal pages (for approval, agent scoreboard, builds, versions) out of the public navigation of the status site; the old copy of the shared draw.io skill next to this repository (moved into a plugin); trial folders of the academic building test; check what still depends on the raster plan route through plan-extract | Task | 3 | S (~1 h) | 3 min | – | – | 15 k |
 | F26 Review and correction as one loop: flagged items shown with scan and deviation, a person accepts, moves, changes, deletes or adds, the plan is edited, the stages and checks run again, every decision on the scoreboard (`deviation-and-review.md` 2); planned agent: review man | Function | 5 | L (~6 h, ~4 M tokens) | 1 min | – | – | 6 k |
 | F28 Meshing: not in the modelling routes (research 25.10.2026, `deviation-and-review.md` 3); possibly for the viewer and as reference surface of non-planar elements | Task | 2 | S (~1 h, ~0.5 M tokens) | 1 min | – | – | 6 k |
 | Analysis page before Revit (part of F26): three cuts of the storey's point cloud (through the slab, wall and door height 0.95-1.15 m, window height 1.45-1.65 m) with tiles to click and the proposed walls as lines only, green / orange / red by where the low cuts show them; per line 'stimmt' or 'keine Wand', missing walls drawn as lines, a comment per tile; the slice route takes the decisions (`--review`) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
@@ -245,9 +246,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | F21 Checker: drawn vs measured for every accepted fact, unused facts listed | Function | 4 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Test building with construction drawings that do not come from its scan (design or execution drawings: sections, build-ups, wall types, materials) and a point cloud inside and outside: the plan sets used so far were drawn from the scan's model and cannot verify it (user, 26.10.2026) | Task | 5 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
-| **Total planned (17)** | | | **44.0 h, 27.0 M** | **4.6 h** | **39** | **8** | **2.7 M** |
+| **Total planned (18)** | | | **45.0 h, 27.5 M** | **4.8 h** | **39** | **8** | **2.9 M** |
 
-**Shared: still to do estimated 56.0 h, 34.5 M; measured so far 38.8 h and 23.3 M tokens (features and other requests).**
+**Shared: still to do estimated 57.0 h, 35.0 M; measured so far 39.0 h and 23.6 M tokens (features and other requests).**
 
 Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 139, 25.0 h, 15.1 M tokens.
 
