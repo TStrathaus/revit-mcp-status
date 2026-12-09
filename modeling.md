@@ -199,7 +199,11 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-5.17** (user, 07.12.2026) A wall whose thickness the scan cannot measure is 0.30 m when exterior, 0.20 m when
   interior (assumed, flagged). A thickness once set is kept along the whole wall and through every later step, as
   long as no other information (measurement, drawing, IFC, the person's review) gives another. Also the walls of
-  closed zones (G-5.10).
+  closed zones (G-5.10). (User, 09.12.2026:) a thicker assumed wall must not merge two rooms: a passage it narrows
+  keeps its separation line.
+- **G-5.18** (user, 09.12.2026) No facade wall, door or glazing is laid across a stretch where the scan sees
+  continuously behind the line and measures a back wall: it is an open niche; the room reaches to the back wall and
+  the niche's side walls stay.
 
 ## 6. Floors (slabs) and voids
 
@@ -510,6 +514,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.13 | not checked in Revit (`qa.review.walls_drawn_on_scan_walls`; unit test) |
 | G-5.14 | per level: rooms bounded (G-9.2); in the plan `qa.rooms_closed` |
 | G-5.15 | not checked in Revit (`qa.straight_runs`; unit test) |
+| G-5.18 | not checked in Revit (open niches in the plan's qa; unit test) |
 | G-5.17 | per level: wall thicknesses (the assumed defaults 0.30 exterior, 0.20 interior in `thickness_source`; unit test) |
 | G-7.7 | not checked in Revit (unit test) |
 | G-7.8 | not checked in Revit (`passages_at_unseen_walls`, `qa.walls_not_seen` in the plan; unit test) |
