@@ -1,14 +1,14 @@
 # Features and effort
 
-State 12.12.2026 13:43. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 12.12.2026 23:29. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 12.12.2026: 264 requests, the lead 59.9 h active, agents 16.5 h, 47.5 M new tokens (input, cache writes, output) and 2364.9 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 12.12.2026: 266 requests, the lead 61.1 h active, agents 16.5 h, 48.1 M new tokens (input, cache writes, output) and 2384.5 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
-| In progress and planned | 90 | 246.5 h, 152.8 M | 17.3 h | – | – | 9.9 M |
-| **All requests measured** | **169** | **305.5 h, 186.8 M** | **76.4 h** (lead 59.9 h, agents 16.5 h) | **213** | **16** | **47.5 M** |
+| In progress and planned | 94 | 255.0 h, 157.8 M | 17.3 h | – | – | 9.9 M |
+| **All requests measured** | **173** | **314.0 h, 191.8 M** | **77.6 h** (lead 61.1 h, agents 16.5 h) | **213** | **16** | **48.1 M** |
 
 ## Pointcloud2Revit
 
@@ -47,14 +47,15 @@ Measured 17.10.2026 to 12.12.2026: 264 requests, the lead 59.9 h active, agents 
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
 | **Total built (29)** | | | **21.5 h, 12.5 M** | **10.1 h** | **24** | **5** | **8.0 M** |
 
-### In progress (1)
+### In progress (2)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
 | F13 Stairs and ramps in the voids of the slab regions (steps in thin horizontal slices) (in progress) | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 40 min | 5 (24 min) / 4 (2 min) / – | 4 | 414 k |
-| **Total in progress (1)** | | | **2.5 h, 1.5 M** | **40 min** | **9** | **4** | **414 k** |
+| Numbers after each step and an analysis list for approval before modelling (user 12.12.2026): floor areas, steps, ramps, wall candidates with evidence at three heights above the local floor, doors (`pointcloud/steps.py`, `floors.py`) | Function | 5 | M (~2.5 h) | – | – | – | – |
+| **Total in progress (2)** | | | **5.0 h, 3.0 M** | **40 min** | **9** | **4** | **414 k** |
 
-### Planned (35)
+### Planned (38)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -74,13 +75,16 @@ Measured 17.10.2026 to 12.12.2026: 264 requests, the lead 59.9 h active, agents 
 | Classify the points (wall, floor, ceiling, beam, column, door, window, furniture) with a trained model, so the rules can drop furniture and see beams (checked 25.11.2026): Open3D-ML (RandLA-Net, KPConv; S3DIS weights) has no PyTorch ops on Windows (WSL needed); PyTorch ports of RandLA-Net need compiled helpers, the original is CC BY-NC-SA; Sonata / PTv3 may run on Windows (spconv wheels exist, pointops needs MSVC), PTv3 weights are marked invalid for now, Sonata's licence is unclear; weights trained on ScanNet are for non-commercial research only. Clean for a product: own training on Rohbau3D (CC BY 4.0). Step 2 of the point cloud route (analyse, understand, model; user 25.11.2026) | Function | 4 | L (~6 h, ~4 M tokens) | – | – | – | – |
 | Columns in a house (same build): 7 columns found, at least one of them a real column (garage), the others not checked (chimney, shafts, furniture to the ceiling?) | Questionable | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Door swings: the swing comes from the leaf seen in the scan (`openings` swing: hinge, direction, leaf points) and is applied in Revit by facing and hand (G-7.3); 44 of 106 doors had a leaf in the scan, the other 62 keep the family's default | Gap | 3 | M (~2 h) | – | – | – | – |
+| Doors (user 12.12.2026): needed are hinge side, the room it opens into and DIN left or right; today only an open leaf is measured, closed doors stay unknown (handle, frame and hinges not read) | Gap | 4 | M (~2.5 h) | – | – | – | – |
 | Doors and windows: few found on real floors | Gap | 3 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | F1 Wall detection on densely partitioned real floors: real project data (details private) | Function | 5 | L (~6 h, ~4 M tokens) | – | – | – | – |
 | Facade of the large real storey (05.12.2026, scan2revit 0.10.8): facade walls now where the inside scan saw none (0.10.6), the slab edge without small steps, the ring folds no wall; built in Revit 2027: 717 of 718 walls, 104 of 106 doors, Revit bounds 80 of 93 rooms, check 37 of 46; open: the facade has almost no windows (29 windows on the storey, 15 more dropped as inside): windows of the facade walls are to come from the exterior scan (holes in the facade points); the facade is several wall pieces at different depths; stair landings overlap the floor | Gap | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
+| Floor steps and ramps are found by the analysis but not built: one floor at one height, no podium, no ramp (user 12.12.2026: a step edge became a jagged wall) | Gap | 5 | M (~2.5 h) | – | – | – | – |
 | Galleries: missed at 3 m section spacing, not built as their own Revit level yet | Gap | 3 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Memory: large real storeys still take much memory on the full route real project data (details private) | Gap | 2 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Office scan set aside by the user (06.12.2026) after build 0.10.12: the fix round's storey plan never reached Revit (plan and inventory not refreshed before the reruns); tool defects open: merge of turned plans, Revit's own stair railings, door type matching, wall tops not tied to the level above | Task | 3 | M (~3 h) | – | – | – | – |
 | Openings in a scan-only build (same build): 11 doors and windows on four storeys of a house; outer walls break at the windows instead of carrying them | Questionable | 4 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
+| Parallel walls under 60 cm: check twice (user 12.12.2026); an assumed one-sided wall can cut a measured one | Gap | 4 | S (~1 h) | – | – | – | – |
 | Plan images of a build: the house sits small in a corner; the template's elevation markers widen the view | Questionable | 2 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Plane capture (user, 12.12.2026): every large flat face as an outline with its openings (a wall from its corners), each point marked as on a plane or not; storeys from the horizontal planes; the cloud itself stays evenly thinned | Function | 4 | M (~3 h) | – | – | – | – |
 | Recognition order in two passes (user, 12.12.2026). Pass 1, the building: storeys and planes, walls, split into facade and interior walls, then stairs, windows, doors, columns, beams, railings, balconies; the list is approved, then modelling. Pass 2, building services (HLKSE), runs beside the modelling | Function | 5 | M (~3 h) | – | – | – | – |
@@ -93,11 +97,11 @@ Measured 17.10.2026 to 12.12.2026: 264 requests, the lead 59.9 h active, agents 
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
-| **Total planned (35)** | | | **97.0 h, 60.0 M** | **7.7 h** | **0** | **–** | **3.8 M** |
+| **Total planned (38)** | | | **103.0 h, 63.5 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 99.5 h, 61.5 M; measured so far 30.6 h and 19.8 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 108.0 h, 66.5 M; measured so far 31.8 h and 20.4 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 18, 12.1 h, 7.5 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 20, 13.3 h, 8.1 M tokens.
 
 ## IFC2Revit
 

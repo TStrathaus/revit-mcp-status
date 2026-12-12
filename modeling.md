@@ -182,6 +182,12 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   (User, 05.12.2026, gate 1 of the office scan, general rule:) such a wall takes the thickness of the facade walls
   measured on the same building (inner face plus outside points through the glazing; their median), never that of an
   interior wall or a blind nearby; with no facade measured, 0.30 m. Assumed and flagged (`slice2d.facade_thickness`).
+  (User, 12.12.2026, review of a storey model, replaces the 20 degree rule above:) a closing wall is never slanted
+  unless the scan shows it (wall points under the ceiling along 70 % of it, 2 m or more); a raster outline without
+  such an edge is squared first (`slice2d.square_outline`). Closing pieces without wall points that follow each other
+  and together run over 3 m are not built: room separation lines, listed in `qa.storeys[].facade_not_seen`.
+- **G-5.19** (user, 12.12.2026) No steps under 0.20 m: of two parallel walls in a row the shorter moves onto the
+  longer one's line, with its openings and the wall ends on it (`slice2d.align_jogs`, `qa.jogs_aligned`).
 - **G-5.13** (user, 04.12.2026) A line drawn on the analysis page along a wall the scan found (within 5 degrees, the
   axes 0.15 m apart at most, together over 80 % of the shorter) confirms that wall: the measured wall stays, also on
   a rejected line, and the hand-drawn line adds no second wall (`qa.review.walls_drawn_on_scan_walls`).
@@ -241,6 +247,9 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   openings, not its edge (`slice2d.square_floors`). Also the slab above the storey (its floor, from the sections).
   (**open**: curved facades as arcs; a storey edge the scan does not show stays recessed.)
 
+  (User, 12.12.2026:) the slab's edge and the facade wall's outer face are one line (`slice2d.slab_on_faces`,
+  `qa.slab_edge`: length without a wall or line, largest distance); without a measured slanted wall the slab has no
+  slanted edge; a stretch left to a separation line keeps its floor.
 - **G-6.5** (proposed 26.10.2026, awaiting approval) A slab never reaches beyond the building: one scan that holds
   inside and outside together (a registered cloud with the facade, terrace and garden) is split into inside and
   outside points by the exterior walls first, and the outside points are the external scan of G-6.3. Floor
@@ -275,6 +284,8 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
   doors: the leaf opens towards the door's local +Y axis, the hinge side from the operation type LEFT / RIGHT);
   a closed door in a scan and a double door in an IFC have none: the swing stays the family default and is
   reported.
+  (User, 12.12.2026:) an open leaf counts only between 15 and 165 degrees; a door without a measured swing is marked
+  «assumed: head, swing unknown» and listed in `qa.door_swing_unknown`.
 - **G-7.5** (user, 28.11.2026, from the research of open guidelines) A curtain, blind or screen in front of a window is not a wall: a flat surface within 0.3 m inside a
   facade wall, parallel to it and no wider than the opening behind, is dropped; the window behind it is reported as
   doubtful (Valero et al. 2022, rule 4).
@@ -515,6 +526,7 @@ without Revit in `tests/`, or belong to the input side).
 | G-5.14 | per level: rooms bounded (G-9.2); in the plan `qa.rooms_closed` |
 | G-5.15 | not checked in Revit (`qa.straight_runs`; unit test) |
 | G-5.18 | not checked in Revit (open niches in the plan's qa; unit test) |
+| G-5.19 | not checked in Revit (`qa.jogs_aligned`; unit test) |
 | G-5.17 | per level: wall thicknesses (the assumed defaults 0.30 exterior, 0.20 interior in `thickness_source`; unit test) |
 | G-7.7 | not checked in Revit (unit test) |
 | G-7.8 | not checked in Revit (`passages_at_unseen_walls`, `qa.walls_not_seen` in the plan; unit test) |
