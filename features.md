@@ -1,14 +1,14 @@
 # Features and effort
 
-State 12.12.2026 13:01. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 12.12.2026 13:43. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 12.12.2026: 263 requests, the lead 59.3 h active, agents 16.5 h, 47.3 M new tokens (input, cache writes, output) and 2355.3 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 12.12.2026: 264 requests, the lead 59.9 h active, agents 16.5 h, 47.5 M new tokens (input, cache writes, output) and 2364.9 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
-| In progress and planned | 85 | 237.0 h, 147.2 M | 17.3 h | – | – | 9.9 M |
-| **All requests measured** | **164** | **296.0 h, 181.2 M** | **75.7 h** (lead 59.3 h, agents 16.5 h) | **213** | **16** | **47.3 M** |
+| In progress and planned | 90 | 246.5 h, 152.8 M | 17.3 h | – | – | 9.9 M |
+| **All requests measured** | **169** | **305.5 h, 186.8 M** | **76.4 h** (lead 59.9 h, agents 16.5 h) | **213** | **16** | **47.5 M** |
 
 ## Pointcloud2Revit
 
@@ -95,9 +95,9 @@ Measured 17.10.2026 to 12.12.2026: 263 requests, the lead 59.3 h active, agents 
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
 | **Total planned (35)** | | | **97.0 h, 60.0 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 99.5 h, 61.5 M; measured so far 29.9 h and 19.5 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 99.5 h, 61.5 M; measured so far 30.6 h and 19.8 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 17, 11.4 h, 7.3 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 18, 12.1 h, 7.5 M tokens.
 
 ## IFC2Revit
 
@@ -218,7 +218,7 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Wall types for every thickness | Function | 4 | – | – | – | – | – |
 | **Total built (25)** | | | **22.5 h, 13.0 M** | **6.1 h** | **120** | **38** | **3.6 M** |
 
-### In progress (4)
+### In progress (5)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -226,9 +226,10 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | F18 Review page: a person accepts, corrects or rejects every fact at gate 1, crops of the drawing beside each value | Function | 5 | M (~2.5 h, ~1.5 M tokens) | 1.0 h | 5 (24 min) / 4 (2 min) / – | 4 | 647 k |
 | F22 Local LLM helper (`local-llm.md`): text classification, build-up parsing, raster reading; always proposed facts, checked by code (in progress) | Function | 3 | M (~2.5 h, ~1.5 M tokens) | 60 min | 13 (28 min) / 6 (3 min) / 5 (1 min) | 6 | 625 k |
 | F24 Agent team phases updated for drawings first (phase 2a, alignment 2c, review at gate 1, drawn vs measured in the check) | Task | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
-| **Total in progress (4)** | | | **12.0 h, 7.5 M** | **3.1 h** | **57** | **16** | **1.9 M** |
+| Storey 1 model of the public academic building (12.12.2026): 51 of 57 checks; three rooms not enclosed, overlapping walls, zigzag walls probably from furniture, a double-height hall | Gap | 3 | M (~3 h) | – | – | – | – |
+| **Total in progress (5)** | | | **14.5 h, 9.0 M** | **3.1 h** | **57** | **16** | **1.9 M** |
 
-### Planned (26)
+### Planned (30)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -245,11 +246,14 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | **PoC, priority 1** (12.12.2026), from the scan to the plant documentation; concept `documentation/PoC Anlagenerkennung und Bauwerksdokumentation.md`. Step 1, test data: one storey of the public academic building (LivingBIM, CC BY 4.0: scan, panoramas with their positions, IFC); classes for the first run: light fitting, air outlet, distribution board, fire hose cabinet (control class); radiators dropped (none seen) | Task | 5 | S (~1 h) | – | – | – | – |
 | Analysis page before Revit (part of F26): three cuts of the storey's point cloud (through the slab, wall and door height 0.95-1.15 m, window height 1.45-1.65 m) with tiles to click and the proposed walls as lines only, green / orange / red by where the low cuts show them; per line 'stimmt' or 'keine Wand', missing walls drawn as lines, a comment per tile; the slice route takes the decisions (`--review`) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Building services, plant and building parts (HVAC, plumbing, electrical: HLKSE) recognised in the point cloud (user, 12.12.2026): runs after the analysis of the cloud for the modelling, while the modelling runs; says which elements are where and what each probably is (is there a ventilation system, a heating plant), each with its confidence | Function | 5 | L (~6 h, ~4 M tokens) | – | – | – | – |
+| Cut into files (user, 12.12.2026): no horizontal cut of the building (balconies, railings and terrain stay, rather too big than too small), 1.5 m above and below each storey; only mirror points seen through glass are removed | Function | 4 | M (~3 h) | – | – | – | – |
 | Effort records: Claude Code deletes session records after 30 days, so `tools/effort.py` lost the requests before 25.11.2026 (the page kept its state of 26.10.2026); the tool now keeps a ledger and never writes a page with fewer requests | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | F19 Drawings aligned to the scan frame per storey (2D fit of wall axes, person confirms) | Function | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | F2 A door and a window family with free size in the blank project (the template) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | F20 Drawn facts as priors in modelling: levels, thickness of one-sided walls, slab thickness, opening heights, room names on scan rooms, drawn walls as hypotheses for the slice route | Function | 5 | L (~6 h, ~4 M tokens) | – | – | – | – |
 | F21 Checker: drawn vs measured for every accepted fact, unused facts listed | Function | 4 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
+| Naming of detector finds with a local vision model and keeping furniture only when seen in two panoramas (12.12.2026) | Function | 4 | S (~1 h) | – | – | – | – |
+| Plant register: schema `bauwerk.register/1`, checker, first room recorded by hand (12.12.2026) | Function | 5 | M (~3 h) | – | – | – | – |
 | PoC step 2, reference: the plant of that storey recorded by hand (the IFC holds almost no building services) | Task | 5 | M (~3 h, mostly the user) | – | – | – | – |
 | PoC step 3, recognition, way A: check the licences of the tools, then render views of the coloured cloud (and compare with the real panoramas), find the plant in them (open-vocabulary detector with segmentation) and carry it back into the cloud; trial on 20 views. Way B as fallback: a class per point (3D network) | Function | 5 | L (~10 h) | – | – | – | – |
 | PoC step 4, into cloud and model: room per item, placeholder in the model, list (id, class, position, room, confidence, image crop), score against the reference | Function | 5 | L (~8 h) | – | – | – | – |
@@ -257,10 +261,11 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | PoC step 6: the run, the measurement, images of the result | Task | 4 | S (~2 h) | – | – | – | – |
 | Structured building documentation beside the model (user, 12.12.2026): a data structure in text form of systems and plant (example: heating plant in the basement, its room, exactly one), each a container that documents can be attached to; IFC as the possible schema | Function | 5 | L (~6 h, ~4 M tokens) | – | – | – | – |
 | Test building with construction drawings that do not come from its scan (design or execution drawings: sections, build-ups, wall types, materials) and a point cloud inside and outside: the plan sets used so far were drawn from the scan's model and cannot verify it (user, 26.10.2026) | Task | 5 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
+| Viewing the cloud beside the model without ReCap (not available, user 12.12.2026): to-scale pictures from the cloud (plan cut, wall views) placed in the Revit views, the cloud itself in CloudCompare | Task | 3 | S (~1 h) | – | – | – | – |
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
-| **Total planned (26)** | | | **79.5 h, 50.0 M** | **4.8 h** | **39** | **8** | **2.9 M** |
+| **Total planned (30)** | | | **86.5 h, 54.0 M** | **4.8 h** | **39** | **8** | **2.9 M** |
 
-**Shared: still to do estimated 91.5 h, 57.5 M; measured so far 41.9 h and 24.9 M tokens (features and other requests).**
+**Shared: still to do estimated 101.0 h, 63.0 M; measured so far 41.9 h and 24.9 M tokens (features and other requests).**
 
 Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 177, 27.9 h, 16.5 M tokens.
 
