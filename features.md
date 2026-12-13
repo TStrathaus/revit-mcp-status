@@ -2,7 +2,7 @@
 
 State 13.12.2026 14:56. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.4 h active, agents 16.5 h, 49.0 M new tokens (input, cache writes, output) and 2404.1 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.4 h active, agents 16.5 h, 49.0 M new tokens (input, cache writes, output) and 2404.2 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
@@ -91,7 +91,7 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.4 h active, agents 
 | Parallel walls under 60 cm: check twice (user 12.12.2026); an assumed one-sided wall can cut a measured one | Gap | 4 | S (~1 h) | – | – | – | – |
 | Plan images of a build: the house sits small in a corner; the template's elevation markers widen the view | Questionable | 2 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Plane capture (user, 12.12.2026): every large flat face as an outline with its openings (a wall from its corners), each point marked as on a plane or not; storeys from the horizontal planes; the cloud itself stays evenly thinned | Function | 4 | M (~3 h) | – | – | – | – |
-| Railings without stairs (galleries, podiums, edges of floor offsets; user 13.12.2026): candidates are found, few match the reference railings | Gap | 4 | M (~2.5 h) | – | – | – | – |
+| Railings without stairs (galleries, podiums, edges of floor offsets; user 13.12.2026): candidates are found, not yet compared one by one with the reference | Gap | 4 | M (~2.5 h) | – | – | – | – |
 | Ramps better (user 13.12.2026): straight edges, slope direction on the measured line, no turn into walls; the reference has one ramp more than the two built | Gap | 4 | M (~2.5 h) | – | – | – | – |
 | Recognition order in two passes (user, 12.12.2026). Pass 1, the building: storeys and planes, walls, split into facade and interior walls, then stairs, windows, doors, columns, beams, railings, balconies; the list is approved, then modelling. Pass 2, building services (HLKSE), runs beside the modelling | Function | 5 | M (~3 h) | – | – | – | – |
 | Room separation lines (same build): 1240 lines on four storeys, along every room edge outside a wall body (rule of 25.10.2026), most of them useless; still only 4 of 15 rooms bounded on one storey, 3 of 9 on another | Questionable | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
