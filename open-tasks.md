@@ -19,6 +19,9 @@ Scans (E57, PLY, LAS) to levels, walls, openings, floors, stairs and rooms. Code
 | Kind | Item | Value | Effort | Next step |
 |---|---|---|---|---|
 | Function | Numbers after each step and an analysis list for approval before modelling (user 12.12.2026): floor areas, steps, ramps, wall candidates with evidence at three heights above the local floor, doors (`pointcloud/steps.py`, `floors.py`) | 5 | M (~2.5 h) | built, on one storey; waits for the user's approval of the first list; wall classes not yet applied to the plan |
+| Function | Stair flights by their risers, landings, return flights from their underside, handrails along flights and ramps (`pointcloud/circulation.py`, 13.12.2026), on the academic building against the reference: 19, 15 and 15 risers as modelled there, heights within 7 cm | 5 | S (~1 h) | in the analysis list; not yet used by the plan or the build |
+| Gap | Not yet measured: a second, partly hidden ramp; a second flight going on from a landing when only part of its underside is scanned (5 of about 10 steps); railings of galleries and podiums; flights going down | 4 | M (~2.5 h) | open |
+| Gap | The plan and the Revit build still use the old stair detector (two single flights, one of them wrong) and build no ramp | 5 | M (~2.5 h) | after the user approves the list |
 | Gap | Floor steps and ramps are found by the analysis but not built: one floor at one height, no podium, no ramp (user 12.12.2026: a step edge became a jagged wall) | 5 | M (~2.5 h) | after the approval of the list |
 | Gap | Doors (user 12.12.2026): needed are hinge side, the room it opens into and DIN left or right; today only an open leaf is measured, closed doors stay unknown (handle, frame and hinges not read) | 4 | M (~2.5 h) | open |
 | Gap | Parallel walls under 60 cm: check twice (user 12.12.2026); an assumed one-sided wall can cut a measured one | 4 | S (~1 h) | listed in the analysis list; fix after approval |
