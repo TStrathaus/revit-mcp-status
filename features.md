@@ -1,14 +1,14 @@
 # Features and effort
 
-State 13.12.2026 14:56. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 13.12.2026 16:12. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.4 h active, agents 16.5 h, 49.0 M new tokens (input, cache writes, output) and 2404.2 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.8 h active, agents 16.5 h, 49.1 M new tokens (input, cache writes, output) and 2406.3 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
 | In progress and planned | 104 | 282.0 h, 174.2 M | 17.3 h | – | – | 9.9 M |
-| **All requests measured** | **183** | **341.0 h, 208.2 M** | **78.8 h** (lead 62.4 h, agents 16.5 h) | **213** | **16** | **49.0 M** |
+| **All requests measured** | **183** | **341.0 h, 208.2 M** | **79.2 h** (lead 62.8 h, agents 16.5 h) | **213** | **16** | **49.1 M** |
 
 ## Pointcloud2Revit
 
@@ -47,16 +47,17 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.4 h active, agents 
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
 | **Total built (29)** | | | **21.5 h, 12.5 M** | **10.1 h** | **24** | **5** | **8.0 M** |
 
-### In progress (3)
+### In progress (4)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
 | F13 Stairs and ramps in the voids of the slab regions (steps in thin horizontal slices) (in progress) | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 40 min | 5 (24 min) / 4 (2 min) / – | 4 | 414 k |
 | As measured in plan and build (`pointcloud/as_measured.py`, 0.10.23): stairs with runs and landings, raised floor areas, ramps as sloped floors (the API creates no ramps), handrails on ramps | Function | 5 | M (~2.5 h) | – | – | – | – |
 | Numbers after each step and an analysis list for approval before modelling (user 12.12.2026): floor areas, steps, ramps, wall candidates with evidence at three heights above the local floor, doors (`pointcloud/steps.py`, `floors.py`) | Function | 5 | M (~2.5 h) | – | – | – | – |
-| **Total in progress (3)** | | | **7.5 h, 4.5 M** | **40 min** | **9** | **4** | **414 k** |
+| Walls that are not parallel to the main axes (user 13.12.2026): long faces in any direction are found now and a long one without a second face is a curtain wall (`pointcloud/slanted.py`, 0.10.24): on the academic building the 13 m glazed facade turned 7 degrees is one wall in the plan; matched slanted reference length 27 to 52 % (curtain walls) and 49 to 66 % (solid). Left: it runs 2.5 m past the scanned end to a closing wall along the axis, overlaps an axis wall at its other end, the second slanted facade is hardly in the scan; not yet built in Revit | Gap | 4 | M (~2.5 h) | – | – | – | – |
+| **Total in progress (4)** | | | **10.0 h, 6.0 M** | **40 min** | **9** | **4** | **414 k** |
 
-### Planned (47)
+### Planned (46)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -106,12 +107,11 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.4 h active, agents 
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
-| Walls that are not parallel to the main axes (user 13.12.2026): on the academic building a glazed facade turned 7 degrees shows in every slice (a straight line 14.5 m long in a 16 m stretch), but the face finder looks only along main directions that carry at least 3 % of the face points, so the line is never searched; against the reference 27 % of the slanted curtain wall length has a plan wall | Gap | 5 | M (~2.5 h) | – | – | – | – |
-| **Total planned (47)** | | | **127.5 h, 78.5 M** | **7.7 h** | **0** | **–** | **3.8 M** |
+| **Total planned (46)** | | | **125.0 h, 77.0 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 135.0 h, 83.0 M; measured so far 33.0 h and 21.3 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 135.0 h, 83.0 M; measured so far 33.4 h and 21.4 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 14.5 h, 9.0 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 14.9 h, 9.1 M tokens.
 
 ## IFC2Revit
 
