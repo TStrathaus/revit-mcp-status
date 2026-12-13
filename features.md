@@ -1,14 +1,14 @@
 # Features and effort
 
-State 13.12.2026 17:02. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 13.12.2026 17:56. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.2 h active, agents 16.5 h, 49.2 M new tokens (input, cache writes, output) and 2409.2 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 13.12.2026: 270 requests, the lead 63.3 h active, agents 16.5 h, 49.2 M new tokens (input, cache writes, output) and 2410.0 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
-| In progress and planned | 104 | 282.0 h, 174.2 M | 17.3 h | – | – | 9.9 M |
-| **All requests measured** | **183** | **341.0 h, 208.2 M** | **79.6 h** (lead 63.2 h, agents 16.5 h) | **213** | **16** | **49.2 M** |
+| In progress and planned | 105 | 284.5 h, 175.8 M | 17.3 h | – | – | 9.9 M |
+| **All requests measured** | **184** | **343.5 h, 209.8 M** | **79.8 h** (lead 63.3 h, agents 16.5 h) | **213** | **16** | **49.2 M** |
 
 ## Pointcloud2Revit
 
@@ -57,7 +57,7 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.2 h active, agents 
 | Walls that are not parallel to the main axes (user 13.12.2026): long faces in any direction are found now and a long one without a second face is a curtain wall (`pointcloud/slanted.py`, 0.10.24): on the academic building the 13 m glazed facade turned 7 degrees is one wall in the plan; matched slanted reference length 27 to 52 % (curtain walls) and 49 to 66 % (solid). Ends cleaned (no closing wall beside it, both end at the crossing with the axis wall); built in Revit 2027: 51 of 62 checks, 4 of 7 rooms bounded (3 before). Left: the glazing has no mullions and no glass doors, so it hardly shows in 3D; 2.5 m at one end go past the scanned face to the corner; the second slanted facade is hardly in the scan | Gap | 4 | M (~2.5 h) | – | – | – | – |
 | **Total in progress (4)** | | | **10.0 h, 6.0 M** | **40 min** | **9** | **4** | **414 k** |
 
-### Planned (46)
+### Planned (47)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
@@ -71,6 +71,7 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.2 h active, agents 
 | F12 Sloped elements: sloped roofs and ceilings, knee walls from the scan; slice route: measured opening heights, one wall from its upper and lower face | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 1 min | – | – | 6 k |
 | LAS / LAZ scans: `laspy[lazrs]` installed, a chunked reader with the 2 cm voxel thinning (as for E57), input report and slice route on LAS; first test file the Kladno station (6.5 GB, CC BY, `test-data-sources.md`) | Function | 3 | S (~1 h, ~0.5 M tokens) | 1 min | – | – | 3 k |
 | A door leaf standing open parallel behind its door became a thin wall that blocks the room's entrance; one door came out 1.35 m wide in a 2 m niche | Gap | 4 | S (~1 h) | – | – | – | – |
+| Academic building, verdict after the 0.10.24 build (user 13.12.2026): not a good result. Before further single rules: compare per class where walls and doors are lost (against the reference 45 % of the straight wall length, 5 of 22 doors) | Gap | 5 | M (~2.5 h) | – | – | – | – |
 | Balcony bays: of three semicircular bays on one facade only two were found as balconies (the strip detection splits at the planters between them); their curved parapets are fitted from sparse cells (radius off by up to 0.7 m) | Gap | 3 | M (~2 h) | – | – | – | – |
 | Basic furniture (table, chair, bed, shelf; user 12.12.2026), in the second pass: the room's points without floor, ceiling and walls, split into objects, rules per class, list to approve, placeholder family | Function | 3 | L (~6 h) | – | – | – | – |
 | Beds: placed by the block at mattress height, turned 90 degrees by default; the head should stand against the nearest wall, and a bed must not stand in a door's swing | Gap | 2 | S (~1 h) | – | – | – | – |
@@ -107,11 +108,11 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.2 h active, agents 
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
-| **Total planned (46)** | | | **125.0 h, 77.0 M** | **7.7 h** | **0** | **–** | **3.8 M** |
+| **Total planned (47)** | | | **127.5 h, 78.5 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 135.0 h, 83.0 M; measured so far 33.8 h and 21.4 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 137.5 h, 84.5 M; measured so far 33.9 h and 21.4 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 15.3 h, 9.1 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 15.4 h, 9.1 M tokens.
 
 ## IFC2Revit
 
@@ -279,9 +280,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (30)** | | | **86.5 h, 54.0 M** | **4.8 h** | **39** | **8** | **2.9 M** |
 
-**Shared: still to do estimated 101.0 h, 63.0 M; measured so far 41.9 h and 24.9 M tokens (features and other requests).**
+**Shared: still to do estimated 101.0 h, 63.0 M; measured so far 42.0 h and 24.9 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 177, 27.9 h, 16.5 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 178, 28.0 h, 16.5 M tokens.
 
 ## Tasks with agents
 
