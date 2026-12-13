@@ -6,10 +6,11 @@ gets better, a project is built again and gets a new file next to the old one; t
 described on the Versions page. Real projects are anonymous: an alias and the storey instead of their names
 and files; their check figures are not on the public site.
 
-40 builds, 3 projects, 36 setups.
+41 builds, 3 projects, 37 setups.
 
 | Built | Project | Model file | Setup | Template | Revit / pyRevit | Inputs | Phases | Checks |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-13 09:50 | Projekt (privat) | Projekt (privat) | 0.10.22-021788f+dev | blank.rvt (dfd0a676) | 2027 / - | - | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-12-12 22:39 | Projekt (privat) | Projekt (privat) | 0.10.22-07d7850+dev | blank.rvt (dfd0a676) | 2027 / - | - | structure, types, loadbearing | - |
 | 2026-12-12 13:26 | Projekt (privat) | Projekt (privat) | 0.10.21-20aab22+dev | blank.rvt (dfd0a676) | 2027 / - | - | structure, types, loadbearing, fitout, check | real project data (details private) |
 | 2026-12-12 13:15 | Projekt (privat) | Projekt (privat) | 0.10.21-20aab22+dev | blank.rvt (dfd0a676) | 2027 / - | - | structure, types, loadbearing | - |
@@ -59,6 +60,7 @@ build whose steps were not all recorded with their start has no span.
 
 | Built | Model file | Analysis | Point cloud | Plans | Revit | Check | Working | Span | Coordination | By agent |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-13 09:50 | Projekt (privat) | - | - | - | 3 min 14 s | 32 s | 3 min 46 s | 3 min 48 s | 2 s | loadbearing-man 1 min 01 s, family-man 50 s, fit-man 46 s, structure-man 38 s, checker 32 s |
 | 2026-12-12 22:39 | Projekt (privat) | - | - | - | 2 min 44 s | - | 2 min 44 s | 2 min 45 s | 1 s | structure-man 1 min 02 s, family-man 52 s, loadbearing-man 50 s |
 | 2026-12-12 13:26 | Projekt (privat) | - | - | - | 4 min 10 s | 7 s | 4 min 17 s | 4 min 20 s | 3 s | loadbearing-man 1 min 16 s, family-man 1 min 00 s, fit-man 59 s, structure-man 54 s, checker 7 s |
 | 2026-12-12 13:15 | Projekt (privat) | - | - | - | 4 min 10 s | - | 4 min 10 s | 4 min 10 s | 1 s | family-man 2 min 44 s, loadbearing-man 52 s, structure-man 33 s |

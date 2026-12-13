@@ -1,14 +1,14 @@
 # Features and effort
 
-State 13.12.2026 09:43. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 13.12.2026 14:40. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 13.12.2026: 267 requests, the lead 61.8 h active, agents 16.5 h, 48.5 M new tokens (input, cache writes, output) and 2395.5 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 13.12.2026: 268 requests, the lead 62.2 h active, agents 16.5 h, 48.9 M new tokens (input, cache writes, output) and 2400.9 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
-| In progress and planned | 97 | 261.0 h, 161.2 M | 17.3 h | – | – | 9.9 M |
-| **All requests measured** | **176** | **320.0 h, 195.2 M** | **78.2 h** (lead 61.8 h, agents 16.5 h) | **213** | **16** | **48.5 M** |
+| In progress and planned | 98 | 263.5 h, 162.8 M | 17.3 h | – | – | 9.9 M |
+| **All requests measured** | **177** | **322.5 h, 196.8 M** | **78.6 h** (lead 62.2 h, agents 16.5 h) | **213** | **16** | **48.9 M** |
 
 ## Pointcloud2Revit
 
@@ -47,13 +47,14 @@ Measured 17.10.2026 to 13.12.2026: 267 requests, the lead 61.8 h active, agents 
 | Straight walls (faces, thickness, squaring, joins) | Function | 4 | – | – | – | – | – |
 | **Total built (29)** | | | **21.5 h, 12.5 M** | **10.1 h** | **24** | **5** | **8.0 M** |
 
-### In progress (2)
+### In progress (3)
 
 | Feature | Kind | Value | Estimate | Time | Agents (building / checking / other) | Loops | Tokens |
 |---|---|---|---|---|---|---|---|
 | F13 Stairs and ramps in the voids of the slab regions (steps in thin horizontal slices) (in progress) | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 40 min | 5 (24 min) / 4 (2 min) / – | 4 | 414 k |
+| As measured in plan and build (`pointcloud/as_measured.py`, 0.10.23): stairs with runs and landings, raised floor areas, ramps as sloped floors (the API creates no ramps), handrails on ramps | Function | 5 | M (~2.5 h) | – | – | – | – |
 | Numbers after each step and an analysis list for approval before modelling (user 12.12.2026): floor areas, steps, ramps, wall candidates with evidence at three heights above the local floor, doors (`pointcloud/steps.py`, `floors.py`) | Function | 5 | M (~2.5 h) | – | – | – | – |
-| **Total in progress (2)** | | | **5.0 h, 3.0 M** | **40 min** | **9** | **4** | **414 k** |
+| **Total in progress (3)** | | | **7.5 h, 4.5 M** | **40 min** | **9** | **4** | **414 k** |
 
 ### Planned (41)
 
@@ -96,15 +97,15 @@ Measured 17.10.2026 to 13.12.2026: 267 requests, the lead 61.8 h active, agents 
 | Stair flights by their risers, landings, return flights from their underside, handrails along flights and ramps (`pointcloud/circulation.py`, 13.12.2026), on the academic building against the reference: 19, 15 and 15 risers as modelled there, heights within 7 cm | Function | 5 | S (~1 h) | – | – | – | – |
 | Stairs: straight runs only; curved walls: circular arcs only | Gap | 2 | L (~6 h, ~4 M tokens) | – | – | – | – |
 | Storey heights, scan against the sections (same house): clear heights measured 2.57 / 2.40 / 2.45 / 2.20 m, drawn 2.4 / 2.5 / 2.4 / 2.2 m; the cellar and ground floor differ by 10-17 cm | Questionable | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
-| The plan and the Revit build still use the old stair detector (two single flights, one of them wrong) and build no ramp | Gap | 5 | M (~2.5 h) | – | – | – | – |
+| That build: outlines of raised floor and hole are stepped like the raster; one ramp floor stands turned into walls; one return flight gets a riser too many in Revit (16 for 15); 3 of 7 rooms bounded; the check counts no railings hosted on floors | Gap | 5 | M (~2.5 h) | – | – | – | – |
 | Two more test scans (a house, one scan station; an office floor, two stations) are Trimble RealWorks projects (`.rwp`, scans `.rwcx`, a closed format): no reader here; needs an E57 export from Trimble RealWorks (Create tzf Scan, then Export E57 structured) | Task | 3 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | Verified sample storey (public example page "Beispiel Scan zu Modell", state 29.11.2026): rework it; the user found several large errors in the model (30.11.2026) | Task | 5 | M (~2.5 h, ~1.5 M tokens) | – | – | – | – |
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
 | **Total planned (41)** | | | **109.0 h, 67.0 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 114.0 h, 70.0 M; measured so far 32.4 h and 20.8 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 116.5 h, 71.5 M; measured so far 32.7 h and 21.2 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 21, 13.9 h, 8.5 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 21, 14.3 h, 8.9 M tokens.
 
 ## IFC2Revit
 
@@ -272,9 +273,9 @@ Other requests on Plans2Revit (status, documentation, runs, fixes not tied to on
 | Walls end under the slab above (G-5.2) for every route (`core/merge.cap_walls`, in `combine`): a wall reaching the slab gets the top constraint "up to level" (the level above) with minus the slab as top offset, not a fixed height (user); a wall running into the floor of the next level is cut at its underside and the part above becomes a wall of the next storey unless one stands there; no cut where no floor lies above (double-height rooms) or below an opening's head (25.11.2026: a real IFC building, 2743 walls tied to the level above, 896 capped, 41 split) | Function | 4 | S (~1 h, ~0.5 M tokens) | – | – | – | – |
 | **Total planned (30)** | | | **86.5 h, 54.0 M** | **4.8 h** | **39** | **8** | **2.9 M** |
 
-**Shared: still to do estimated 101.0 h, 63.0 M; measured so far 41.9 h and 24.9 M tokens (features and other requests).**
+**Shared: still to do estimated 101.0 h, 63.0 M; measured so far 42.0 h and 24.9 M tokens (features and other requests).**
 
-Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 177, 27.9 h, 16.5 M tokens.
+Other requests on Shared (status, documentation, runs, fixes not tied to one feature): 178, 28.0 h, 16.5 M tokens.
 
 ## Tasks with agents
 
