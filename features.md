@@ -1,14 +1,14 @@
 # Features and effort
 
-State 13.12.2026 16:44. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 13.12.2026 17:02. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.0 h active, agents 16.5 h, 49.2 M new tokens (input, cache writes, output) and 2407.2 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.2 h active, agents 16.5 h, 49.2 M new tokens (input, cache writes, output) and 2409.2 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
 | In progress and planned | 104 | 282.0 h, 174.2 M | 17.3 h | – | – | 9.9 M |
-| **All requests measured** | **183** | **341.0 h, 208.2 M** | **79.4 h** (lead 63.0 h, agents 16.5 h) | **213** | **16** | **49.2 M** |
+| **All requests measured** | **183** | **341.0 h, 208.2 M** | **79.6 h** (lead 63.2 h, agents 16.5 h) | **213** | **16** | **49.2 M** |
 
 ## Pointcloud2Revit
 
@@ -54,7 +54,7 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.0 h active, agents 
 | F13 Stairs and ramps in the voids of the slab regions (steps in thin horizontal slices) (in progress) | Function | 4 | M (~2.5 h, ~1.5 M tokens) | 40 min | 5 (24 min) / 4 (2 min) / – | 4 | 414 k |
 | As measured in plan and build (`pointcloud/as_measured.py`, 0.10.23): stairs with runs and landings, raised floor areas, ramps as sloped floors (the API creates no ramps), handrails on ramps | Function | 5 | M (~2.5 h) | – | – | – | – |
 | Numbers after each step and an analysis list for approval before modelling (user 12.12.2026): floor areas, steps, ramps, wall candidates with evidence at three heights above the local floor, doors (`pointcloud/steps.py`, `floors.py`) | Function | 5 | M (~2.5 h) | – | – | – | – |
-| Walls that are not parallel to the main axes (user 13.12.2026): long faces in any direction are found now and a long one without a second face is a curtain wall (`pointcloud/slanted.py`, 0.10.24): on the academic building the 13 m glazed facade turned 7 degrees is one wall in the plan; matched slanted reference length 27 to 52 % (curtain walls) and 49 to 66 % (solid). Left: it runs 2.5 m past the scanned end to a closing wall along the axis, overlaps an axis wall at its other end, the second slanted facade is hardly in the scan; not yet built in Revit | Gap | 4 | M (~2.5 h) | – | – | – | – |
+| Walls that are not parallel to the main axes (user 13.12.2026): long faces in any direction are found now and a long one without a second face is a curtain wall (`pointcloud/slanted.py`, 0.10.24): on the academic building the 13 m glazed facade turned 7 degrees is one wall in the plan; matched slanted reference length 27 to 52 % (curtain walls) and 49 to 66 % (solid). Ends cleaned (no closing wall beside it, both end at the crossing with the axis wall); built in Revit 2027: 51 of 62 checks, 4 of 7 rooms bounded (3 before). Left: the glazing has no mullions and no glass doors, so it hardly shows in 3D; 2.5 m at one end go past the scanned face to the corner; the second slanted facade is hardly in the scan | Gap | 4 | M (~2.5 h) | – | – | – | – |
 | **Total in progress (4)** | | | **10.0 h, 6.0 M** | **40 min** | **9** | **4** | **414 k** |
 
 ### Planned (46)
@@ -109,9 +109,9 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.0 h active, agents 
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
 | **Total planned (46)** | | | **125.0 h, 77.0 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 135.0 h, 83.0 M; measured so far 33.6 h and 21.4 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 135.0 h, 83.0 M; measured so far 33.8 h and 21.4 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 15.1 h, 9.1 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 15.3 h, 9.1 M tokens.
 
 ## IFC2Revit
 
