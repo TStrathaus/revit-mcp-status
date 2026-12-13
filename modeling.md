@@ -191,7 +191,8 @@ coordinates). No published Swiss modelling guideline for as-built models from sc
 - **G-5.20** (user, 13.12.2026) Walls need not be parallel to the building axes. Lines of 3 m or more in any other
   direction that the slices and the slice under the ceiling see are faces too. Such a face of 5 m or more with no
   second face (glass: floor and ceiling are seen on both sides) is a glazed wall: a curtain wall on the face, in
-  place of the pieces along it. Its glass doors and mullions are not read yet.
+  place of the pieces along it. No assumed closing wall runs beside it, and where it crosses a wall that runs on
+  past its end, both end at the crossing. Its glass doors and mullions are not read yet.
 - **G-5.13** (user, 04.12.2026) A line drawn on the analysis page along a wall the scan found (within 5 degrees, the
   axes 0.15 m apart at most, together over 80 % of the shorter) confirms that wall: the measured wall stays, also on
   a rejected line, and the hand-drawn line adds no second wall (`qa.review.walls_drawn_on_scan_walls`).

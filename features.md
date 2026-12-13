@@ -1,14 +1,14 @@
 # Features and effort
 
-State 13.12.2026 16:12. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
+State 13.12.2026 16:44. Written by `tools/effort.py` from `documentation/open-tasks.md`, `documentation/scoring.md` and the Claude Code session records; do not edit by hand.
 
-Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.8 h active, agents 16.5 h, 49.1 M new tokens (input, cache writes, output) and 2406.3 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
+Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 63.0 h active, agents 16.5 h, 49.2 M new tokens (input, cache writes, output) and 2407.2 M tokens read from the cache; the tables show new tokens. Active time counts every pause as at most 5 minutes. Built features from before 17.10.2026 have no figures. Agents started by hand, outside a workflow, count under the lead; an agent that worked on several features counts in each of their rows, the bold totals count it once. Loops: a checking agent (reviewer, checker) after a building one (developer, builders). Estimates: S about 1 h and 0.5 M tokens, M about 2.5 h and 1.5 M, L about 6 h and 4 M (`open-tasks.md`).
 
 | Overall | Features | Estimate | Measured time | Agents | Loops | Tokens |
 |---|---|---|---|---|---|---|
 | Built | 79 | 59.0 h, 34.0 M | 18.9 h | – | – | 13.2 M |
 | In progress and planned | 104 | 282.0 h, 174.2 M | 17.3 h | – | – | 9.9 M |
-| **All requests measured** | **183** | **341.0 h, 208.2 M** | **79.2 h** (lead 62.8 h, agents 16.5 h) | **213** | **16** | **49.1 M** |
+| **All requests measured** | **183** | **341.0 h, 208.2 M** | **79.4 h** (lead 63.0 h, agents 16.5 h) | **213** | **16** | **49.2 M** |
 
 ## Pointcloud2Revit
 
@@ -109,9 +109,9 @@ Measured 17.10.2026 to 13.12.2026: 269 requests, the lead 62.8 h active, agents 
 | Walls from an arcade: a column standing in the facade's corner at a balcony's end leaves skewed short walls beside it, which Revit joins into odd shapes | Gap | 3 | S (~1 h) | – | – | – | – |
 | **Total planned (46)** | | | **125.0 h, 77.0 M** | **7.7 h** | **0** | **–** | **3.8 M** |
 
-**Pointcloud2Revit: still to do estimated 135.0 h, 83.0 M; measured so far 33.4 h and 21.4 M tokens (features and other requests).**
+**Pointcloud2Revit: still to do estimated 135.0 h, 83.0 M; measured so far 33.6 h and 21.4 M tokens (features and other requests).**
 
-Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 14.9 h, 9.1 M tokens.
+Other requests on Pointcloud2Revit (status, documentation, runs, fixes not tied to one feature): 23, 15.1 h, 9.1 M tokens.
 
 ## IFC2Revit
 
